@@ -108,7 +108,7 @@
       line-height: 1.05;
       letter-spacing: -.06em;
       margin-top: .35rem;
-      overflow-wrap: anywhere;
+      text-wrap: balance;
     }
     .search { grid-area: search; margin-top: 1.15rem; max-width: 39rem; }
     .search label { display: block; font-size: .88rem; font-weight: 680; margin-bottom: .35rem; }
@@ -173,7 +173,7 @@
     .chapter-nav a { color: var(--blue); font-weight: 700; }
     .chapter-category { color: var(--muted); font: 650 .79rem/1.4 var(--mono); }
     .chapter { max-width: 52rem; padding: clamp(1.05rem, 4vw, 2rem); margin-bottom: .85rem; }
-    .chapter h2 { font-size: clamp(1.85rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.05em; }
+    .chapter h2 { font-size: clamp(1.65rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
     .chapter h3 { margin: 1.2rem 0 .45rem; line-height: 1.3; font-size: 1.1rem; }
     .chapter .lead { color: var(--muted); margin: .55rem 0 1rem; }
     .chapter ol { margin: 0; padding-left: 1.4rem; }
@@ -183,26 +183,58 @@
     .chapter figure { margin: 1rem 0 0; }
     .chapter img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
     .chapter figcaption, .source { margin-top: .5rem; color: var(--muted); font-size: .86rem; }
-    .photo-stage { position: relative; }
+    .photo-stage {
+      position: relative;
+      aspect-ratio: var(--ratio);
+      overflow: clip;
+      border-radius: var(--radius);
+      background: var(--navy);
+    }
+    .photo-stage img {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: var(--photo-width);
+      transform: translate(var(--photo-x), var(--photo-y));
+      border-radius: 0;
+    }
+    .photo-stage.ports { max-width: 30rem; }
     .photo-pin {
       position: absolute;
       left: var(--x);
       top: var(--y);
       transform: translate(-50%, -50%);
-      display: grid;
-      place-items: center;
-      width: clamp(1.5rem, 4vw, 2.1rem);
+      width: clamp(1.7rem, 5vw, 2.65rem);
       aspect-ratio: 1;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      background: var(--navy);
       color: #fff;
-      box-shadow: 0 0 0 2px #101f3090;
       font: 750 .8rem/1 var(--mono);
       text-decoration: none;
     }
-    .photo-pin:hover, .photo-pin:focus-visible { background: var(--cyan); color: var(--navy); }
-    .photo-pin:focus-visible { outline-color: #fff; }
+    .photo-pin::before {
+      content: '';
+      position: absolute;
+      inset: .15rem;
+      border: 1.5px solid #a7e4ffd9;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #101f3070;
+    }
+    .photo-pin span {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      top: -.35rem;
+      right: -.4rem;
+      min-width: 1.15rem;
+      aspect-ratio: 1;
+      border: 1px solid #a7e4ffb3;
+      border-radius: 50%;
+      background: #101f309c;
+      text-shadow: 0 1px 2px #000;
+    }
+    .photo-pin:hover::before, .photo-pin:focus-visible::before { border-color: #fff; }
+    .photo-pin:focus-visible { outline-color: var(--cyan); }
+    .photo-overview { margin-top: .75rem; }
+    .photo-overview summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+    .photo-overview img { margin-top: .55rem; }
     .chapter :target:not(.chapter) { background: var(--soft); }
     .diagram {
       display: grid;
@@ -234,7 +266,6 @@
       color: #fff;
       background: var(--navy);
       border-radius: .35rem;
-      overflow-wrap: anywhere;
     }
     .cluster-layout small { color: var(--cyan); font-family: var(--mono); }
     .distance-band div {
@@ -255,8 +286,44 @@
     .chapter dl { margin: 0; }
     .chapter dl div { display: grid; grid-template-columns: minmax(7rem, 25%) 1fr; gap: .75rem; padding: .6rem 0; }
     .chapter dl div + div { border-top: 1px solid var(--line); }
-    dt { font-weight: 750; overflow-wrap: anywhere; }
+    dt { font-weight: 750; }
     dd { margin: 0; }
+    .chapter .controls-list > div { grid-template-columns: minmax(12rem, 38%) minmax(0, 1fr); align-items: start; padding: .8rem 0; }
+    .controls-list dt { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); align-items: center; gap: .55rem; }
+    .control-symbol, .control-map { position: relative; display: block; overflow: clip; border-radius: .3rem; background: var(--navy); }
+    .control-symbol { width: 2.7rem; aspect-ratio: 1; }
+    .control-symbol img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--zoom);
+      transform: translate(var(--symbol-x), var(--symbol-y));
+      border-radius: 0;
+    }
+    .control-position {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      margin-top: .5rem;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+    .control-map { flex: 0 0 3.35rem; aspect-ratio: 4 / 3; }
+    .control-map img { border-radius: 0; }
+    .control-map::after {
+      content: '';
+      position: absolute;
+      left: var(--map-x);
+      top: var(--map-y);
+      width: .55rem;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #1874b6;
+      box-shadow: 0 0 0 1px #101f30;
+    }
 
     dialog {
       width: min(100% - 2rem, 28rem);
@@ -280,7 +347,13 @@
       .hero-car img { height: 100%; max-height: 10rem; object-fit: cover; object-position: center 54%; }
       .topics { grid-template-columns: minmax(0, 1fr); }
       .topic a { padding-block: .65rem; }
-      .chapter dl div { grid-template-columns: minmax(6.5rem, 28%) 1fr; gap: .55rem; }
+      .chapter dl > div, .chapter .controls-list > div { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+      .cluster-layout, .distance-band { grid-template-columns: minmax(0, 1fr); }
+      .cluster-layout div { min-height: 3.55rem; }
+    }
+    @media (max-width: 29rem) {
+      .flow-row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+      .flow-row span { transform: rotate(90deg); }
     }
     @media print {
       .settings-button, .search, .chapter-nav, .photo-pin, dialog { display: none; }
@@ -421,15 +494,18 @@
         <h2>Navigation</h2>
         <p class="lead">Gib das Ziel vor der Abfahrt ein.</p>
         <figure class="marked-photo">
-          <div class="photo-stage">
-            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Mittelkonsole mit Radio- und Navigationsleiste oben, Klimatasten darunter und USB-Anschluss unten." loading="lazy">
-            <a class="photo-pin" href="#navigation-medien" style="--x:34%;--y:31%" aria-label="Radio und Medien">1</a>
-            <a class="photo-pin" href="#navigation-tasten" style="--x:80%;--y:31%" aria-label="Karte und Zieleingabe">2</a>
-            <a class="photo-pin" href="#licht-warnblinker" style="--x:58%;--y:42%" aria-label="Warnblinker">3</a>
-            <a class="photo-pin" href="#navigation-usb" style="--x:49%;--y:92%" aria-label="USB-Anschluss">4</a>
+          <div class="photo-stage" style="--ratio:1372/305;--photo-width:111.95%;--photo-x:-10.68%;--photo-y:-23%">
+            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Detailaufnahme der Tastenleiste unter dem Navigationsbildschirm." loading="lazy">
+            <a class="photo-pin" href="#navigation-medien" style="--x:36.81%;--y:33.44%" aria-label="Radio und Medien"><span>1</span></a>
+            <a class="photo-pin" href="#navigation-tasten" style="--x:78.86%;--y:35.74%" aria-label="Karte und Zieleingabe"><span>2</span></a>
+            <a class="photo-pin" href="#licht-warnblinker" style="--x:52.19%;--y:66.56%" aria-label="Warnblinker"><span>3</span></a>
           </div>
-          <figcaption>Originalfoto der Mittelkonsole. Wähle eine Markierung für die Erklärung.</figcaption>
+          <figcaption>Obere Leiste der Mittelkonsole.</figcaption>
         </figure>
+        <details class="photo-overview">
+          <summary>Ganze Mittelkonsole anzeigen</summary>
+          <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Mittelkonsole mit Radio, Klima und Anschlüssen." loading="lazy">
+        </details>
         <h3>Ein Ziel eingeben</h3>
         <ol>
           <li>Drücke <strong>NAV</strong> und öffne die Zieleingabe. Wähle oder suche Ort, Straße und Hausnummer.</li>
@@ -438,19 +514,177 @@
         <h3>Handy verbinden</h3>
         <p>Für kabelgebundenes <strong>Apple CarPlay</strong> oder <strong>Android Auto</strong> verbinde das entsperrte Handy mit dem USB-Datenanschluss unter der Klimaleiste. Bestätige die Freigabe am Handy und öffne die Karten-App am Bildschirm. Über <strong>SETUP</strong> erreichst du die Bluetooth-Einstellungen für Telefon und Audio.</p>
         <h3 id="navigation-tasten" tabindex="-1">Tasten am Bildschirm</h3>
-        <dl>
-          <div><dt>MAP / NAV</dt><dd><strong>MAP</strong> öffnet die Karte, <strong>NAV</strong> die Zieleingabe und Routenoptionen.</dd></div>
-          <div><dt id="navigation-medien" tabindex="-1">RADIO / MEDIA</dt><dd>Radio oder eine Medienquelle wie Bluetooth, USB oder AUX öffnen.</dd></div>
-          <div><dt>Drehregler</dt><dd>Links die Lautstärke einstellen oder den Ton durch Drücken ein- und ausschalten. Rechts je nach Ansicht die Frequenz ändern oder durch Listen blättern.</dd></div>
-          <div><dt>SEEK / TRACK</dt><dd>Nach einem Sender suchen oder zum vorherigen bzw. nächsten Titel wechseln.</dd></div>
-          <div><dt>☆ / SETUP</dt><dd>Der Stern öffnet den konfigurierten Schnellzugriff. Unter <strong>SETUP</strong> findest du etwa Bluetooth-, Klang- und Anzeigeeinstellungen.</dd></div>
-          <div><dt>SD</dt><dd>Kartenschacht für die Navigationsdaten.</dd></div>
+        <dl class="controls-list">
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2648.28%;--symbol-x:-14.65%;--symbol-y:-26.3%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Lautstärke / Power</span>
+            </dt>
+            <dd>
+              Drehen ändert die Lautstärke. Drücken schaltet das Audiosystem ein oder aus.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:14.65%;--map-y:26.3%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · ganz links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1396.36%;--symbol-x:-33.59%;--symbol-y:-31.86%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>RADIO</span>
+            </dt>
+            <dd>
+              Öffnet das Radio und wechselt zwischen verfügbaren Radiomodi.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:33.59%;--map-y:31.86%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · links neben MEDIA</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="navigation-medien" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1396.36%;--symbol-x:-43.36%;--symbol-y:-31.94%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>MEDIA</span>
+            </dt>
+            <dd>
+              Ruft Medienquellen wie Bluetooth, USB oder AUX auf.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:43.36%;--map-y:31.94%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · zwischen RADIO und SD</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1567.35%;--symbol-x:-57.03%;--symbol-y:-32.03%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>SD</span>
+            </dt>
+            <dd>
+              Kartenschacht für die Navigationsdaten.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:57.03%;--map-y:32.03%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · zwischen MEDIA und MAP</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1725.84%;--symbol-x:-71.55%;--symbol-y:-32.29%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>MAP</span>
+            </dt>
+            <dd>
+              Öffnet direkt die Kartenansicht.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:71.55%;--map-y:32.29%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · links neben NAV</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1745.45%;--symbol-x:-80.92%;--symbol-y:-32.55%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>NAV</span>
+            </dt>
+            <dd>
+              Öffnet das Navigationsmenü mit Zieleingabe und Routenoptionen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:80.92%;--map-y:32.55%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · rechts neben MAP</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1359.29%;--symbol-x:-94.66%;--symbol-y:-31.42%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Rechter Drehregler</span>
+            </dt>
+            <dd>
+              Ändert je nach Ansicht die Frequenz oder blättert durch Listen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:94.66%;--map-y:31.42%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Obere Leiste · ganz rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1324.14%;--symbol-x:-34.18%;--symbol-y:-40.54%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>SEEK</span>
+            </dt>
+            <dd>
+              Zum vorherigen Titel oder Radiosender wechseln.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:34.18%;--map-y:40.54%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Untere Tastenreihe · ganz links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1324.14%;--symbol-x:-43.55%;--symbol-y:-40.54%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>TRACK</span>
+            </dt>
+            <dd>
+              Zum nächsten Titel oder Radiosender wechseln.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:43.55%;--map-y:40.54%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Untere Tastenreihe · links vom Warnblinker</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1269.42%;--symbol-x:-57.62%;--symbol-y:-41.41%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Warnblinker</span>
+            </dt>
+            <dd>
+              Das rote Dreieck schaltet die Warnblinkanlage ein und aus.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:57.62%;--map-y:41.41%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Untere Tastenreihe · mittig</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2133.33%;--symbol-x:-71.22%;--symbol-y:-40.8%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>☆ · Schnellzugriff</span>
+            </dt>
+            <dd>
+              Öffnet die konfigurierte Schnellfunktion.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:71.22%;--map-y:40.8%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Untere Tastenreihe · rechts vom Warnblinker</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1238.71%;--symbol-x:-80.79%;--symbol-y:-40.89%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>SETUP</span>
+            </dt>
+            <dd>
+              Öffnet beispielsweise Bluetooth-, Klang- und Anzeigeeinstellungen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:80.79%;--map-y:40.89%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Untere Tastenreihe · rechts vom Stern</span>
+            </dd>
+          </div>
         </dl>
         <h3>Anschlüsse unter der Mittelkonsole</h3>
-        <dl>
-          <div><dt id="navigation-usb" tabindex="-1">USB / AUX</dt><dd>USB für Musik, Laden und kabelgebundenes CarPlay oder Android Auto. AUX ist der analoge Audioeingang.</dd></div>
-          <div><dt>12 V / 180 W</dt><dd>Die beiden Steckdosen sind mit bis zu 180 W je Anschluss beschriftet.</dd></div>
-          <div><dt>PASSENGER AIR BAG</dt><dd>Statusanzeige für den Beifahrerairbag.</dd></div>
+        <figure class="marked-photo">
+          <div class="photo-stage ports" style="--ratio:477/144;--photo-width:322.01%;--photo-x:-31.12%;--photo-y:-87.07%">
+            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Nahaufnahme der beiden 12-Volt-Steckdosen sowie AUX und USB." loading="lazy">
+            <a class="photo-pin" href="#navigation-usb" style="--x:58.7%;--y:52.08%" aria-label="USB-Anschluss"><span>1</span></a>
+          </div>
+          <figcaption>Anschlüsse unter der Klimaleiste.</figcaption>
+        </figure>
+        <dl class="controls-list">
+          <div>
+            <dt id="navigation-usb" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1807.06%;--symbol-x:-49.09%;--symbol-y:-93.58%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>USB</span>
+            </dt>
+            <dd>
+              Für Musik, Laden und kabelgebundenes CarPlay oder Android Auto.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:49.09%;--map-y:93.58%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Anschlussleiste · zwischen AUX und rechter 12-V-Steckdose</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2133.33%;--symbol-x:-44.34%;--symbol-y:-94.62%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>AUX</span>
+            </dt>
+            <dd>
+              Analoger Audioeingang.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:44.34%;--map-y:94.62%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Anschlussleiste · links neben USB</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1324.14%;--symbol-x:-35.81%;--symbol-y:-95.4%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>12 V / 180 W</span>
+            </dt>
+            <dd>
+              Die beiden Steckdosen sind mit bis zu 180 W je Anschluss beschriftet.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:35.81%;--map-y:95.4%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Anschlussleiste · außen links und rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1044.9%;--symbol-x:-69.86%;--symbol-y:-56.16%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>PASSENGER AIR BAG</span>
+            </dt>
+            <dd>
+              Zeigt den Status des Beifahrerairbags.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:69.86%;--map-y:56.16%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Anzeige · direkt über den Klimatasten</span>
+            </dd>
+          </div>
         </dl>
         <p class="tip">Wenn das Handy nur lädt, probiere ein datenfähiges USB-Kabel am Anschluss neben AUX. Prüfe anschließend am entsperrten Handy, ob eine Freigabe auf Bestätigung wartet.</p>
       </section>
@@ -459,15 +693,19 @@
         <h2>Klimaanlage</h2>
         <p class="lead">Bei Klimaautomatik Temperatur einstellen und <strong>AUTO</strong> wählen. Sonst Gebläse, Temperatur und Luftverteilung von Hand regeln.</p>
         <figure class="marked-photo">
-          <div class="photo-stage">
-            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Klimaleiste der Mittelkonsole mit AUTO, FRONT, REAR, A/C, Umluft und SYNC." loading="lazy">
-            <a class="photo-pin" href="#klima-fahrer" style="--x:13%;--y:66%" aria-label="DRIVER ONLY">1</a>
-            <a class="photo-pin" href="#klima-scheiben" style="--x:33%;--y:65%" aria-label="Front- und Heckscheibe freimachen">2</a>
-            <a class="photo-pin" href="#klima-umluft" style="--x:59%;--y:66%" aria-label="Klimakompressor und Umluft">3</a>
-            <a class="photo-pin" href="#klima-sync" style="--x:83%;--y:65%" aria-label="Temperatur und SYNC">4</a>
+          <div class="photo-stage" style="--ratio:1360/337;--photo-width:112.94%;--photo-x:-3.06%;--photo-y:-54.6%">
+            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Nahaufnahme der Zweizonen-Klimaleiste mit den beiden Temperaturreglern." loading="lazy">
+            <a class="photo-pin" href="#klima-fahrer" style="--x:9.56%;--y:40.95%" aria-label="DRIVER ONLY"><span>1</span></a>
+            <a class="photo-pin" href="#klima-scheiben" style="--x:36.91%;--y:41.25%" aria-label="Front- und Heckscheibe freimachen"><span>2</span></a>
+            <a class="photo-pin" href="#klima-umluft" style="--x:65.81%;--y:42.73%" aria-label="Umluft"><span>3</span></a>
+            <a class="photo-pin" href="#klima-sync" style="--x:89.41%;--y:41.54%" aria-label="Temperatur und SYNC"><span>4</span></a>
           </div>
-          <figcaption>Originalfoto der Mittelkonsole mit der Klimaleiste. Wähle eine Markierung für die Erklärung.</figcaption>
+          <figcaption>Klimaleiste in der Mitte des Cockpits.</figcaption>
         </figure>
+        <details class="photo-overview">
+          <summary>Ganze Mittelkonsole anzeigen</summary>
+          <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Mittelkonsole mit Radio oben und Klimabedienung darunter." loading="lazy">
+        </details>
         <h3 id="klima-scheiben" tabindex="-1">Beschlagene Scheiben freimachen</h3>
         <ol>
           <li>Drücke <strong>FRONT</strong> links neben <strong>REAR</strong>. Der Luftstrom richtet sich auf die Frontscheibe.</li>
@@ -477,13 +715,127 @@
         <h3>Temperatur im Alltag einstellen</h3>
         <p>Dreh links auf deine Wunschtemperatur und drücke <strong>AUTO</strong>. Mit <strong>SYNC</strong> stellst du beide Seiten gleich ein. Wenn du allein fährst, kannst du <strong>DRIVER ONLY</strong> nutzen. Bei sommerlicher Hitze <strong>A/C</strong> eingeschaltet lassen.</p>
         <h3 id="klima-tasten" tabindex="-1">Tasten der Zweizonen-Klimaautomatik</h3>
-        <dl>
-          <div><dt id="klima-sync" tabindex="-1">Temperatur / SYNC</dt><dd>Links stellst du die Temperatur für die Fahrerseite ein, rechts für die Beifahrerseite. <strong>SYNC</strong> übernimmt die Fahrereinstellung für beide Seiten.</dd></div>
-          <div><dt>AUTO / OFF</dt><dd><strong>AUTO</strong> regelt Gebläse und Luftverteilung automatisch. <strong>OFF</strong> schaltet die Klimaregelung aus.</dd></div>
-          <div><dt>FRONT / REAR</dt><dd><strong>FRONT</strong> richtet den Luftstrom auf die Windschutzscheibe. <strong>REAR</strong> schaltet die elektrische Heckscheibenheizung und, falls vorhanden, die Spiegelheizung ein.</dd></div>
-          <div><dt id="klima-umluft" tabindex="-1">A/C / Umluft</dt><dd><strong>A/C</strong> kann auch bei warmer Einstellung die Luft entfeuchten. Das Auto mit Kreispfeil schaltet zwischen Frischluft und Umluft um.</dd></div>
-          <div><dt>Luftverteilung / Lüfter</dt><dd>Mit dem Sitzsymbol wählst du den Luftstrom nach Gesicht, Fußraum oder Scheibe. Die Ventilatortasten ändern die Gebläsestärke.</dd></div>
-          <div><dt id="klima-fahrer" tabindex="-1">DRIVER ONLY / CLIMATE</dt><dd><strong>DRIVER ONLY</strong> konzentriert die Klimatisierung auf den Fahrerbereich. <strong>CLIMATE</strong> zeigt die Klimaeinstellungen am Bildschirm.</dd></div>
+        <dl class="controls-list">
+          <div>
+            <dt id="klima-fahrer" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1219.05%;--symbol-x:-11.85%;--symbol-y:-67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>DRIVER ONLY</span>
+            </dt>
+            <dd>
+              Konzentriert die Klimatisierung auf den Fahrerbereich.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:11.85%;--map-y:67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · ganz links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1491.26%;--symbol-x:-23.83%;--symbol-y:-67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Temperatur links / AUTO</span>
+            </dt>
+            <dd>
+              Durch Drehen stellst du die Temperatur auf der Fahrerseite ein. <strong>AUTO</strong> regelt Gebläse und Luftverteilung automatisch.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:23.83%;--map-y:67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · linker Drehregler</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1725.84%;--symbol-x:-36%;--symbol-y:-67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>FRONT</span>
+            </dt>
+            <dd>
+              Richtet den Luftstrom auf die Frontscheibe.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:36%;--map-y:67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · rechts neben AUTO</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1725.84%;--symbol-x:-44.53%;--symbol-y:-67.36%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>REAR</span>
+            </dt>
+            <dd>
+              Schaltet die elektrische Heckscheibenheizung und, falls vorhanden, die Spiegelheizung ein.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:44.53%;--map-y:67.36%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · zwischen FRONT und A/C</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1828.57%;--symbol-x:-53.06%;--symbol-y:-67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>A/C</span>
+            </dt>
+            <dd>
+              Schaltet die Klimaanlage zu. Sie kann auch bei warmer Einstellung die Luft entfeuchten.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:53.06%;--map-y:67.27%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · zwischen REAR und Umluft</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="klima-umluft" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1651.61%;--symbol-x:-61.33%;--symbol-y:-67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Umluft</span>
+            </dt>
+            <dd>
+              Das Auto mit Pfeil schaltet zwischen Frischluft und Umluft um.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:61.33%;--map-y:67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · rechts neben A/C</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1567.35%;--symbol-x:-69.6%;--symbol-y:-67.36%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Luftverteilung</span>
+            </dt>
+            <dd>
+              Wählt die Luftauslässe für Gesicht, Fußraum oder Windschutzscheibe.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:69.6%;--map-y:67.36%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · links neben SYNC</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="klima-sync" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1491.26%;--symbol-x:-82.03%;--symbol-y:-67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Temperatur rechts / SYNC</span>
+            </dt>
+            <dd>
+              Durch Drehen stellst du die Temperatur auf der Beifahrerseite ein. <strong>SYNC</strong> übernimmt die Fahrereinstellung für beide Seiten.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:82.03%;--map-y:67.19%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · rechter Drehregler</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1745.45%;--symbol-x:-38.61%;--symbol-y:-75.69%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>OFF</span>
+            </dt>
+            <dd>
+              Schaltet die Klimaregelung aus.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:38.61%;--map-y:75.69%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · unten links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1920%;--symbol-x:-48.96%;--symbol-y:-75.78%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Gebläse schwächer</span>
+            </dt>
+            <dd>
+              Der kleine Ventilator reduziert die Gebläsestärke.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:48.96%;--map-y:75.78%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · rechts neben OFF</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1920%;--symbol-x:-56.71%;--symbol-y:-75.78%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>Gebläse stärker</span>
+            </dt>
+            <dd>
+              Der große Ventilator erhöht die Gebläsestärke.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:56.71%;--map-y:75.78%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · links neben CLIMATE</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1044.9%;--symbol-x:-67.19%;--symbol-y:-75.69%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>
+              <span>CLIMATE</span>
+            </dt>
+            <dd>
+              Zeigt die Klimaeinstellungen am Bildschirm.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:67.19%;--map-y:75.69%"><img src="./bilder/mittelkonsole.webp" alt="" loading="lazy"></span>Klimaleiste · unten rechts</span>
+            </dd>
+          </div>
         </dl>
         <h3>Heizen im Vollhybrid</h3>
         <p>Du kannst die Wunschtemperatur direkt nach dem Start einstellen. Bei kaltem Antrieb kann der Benzinmotor zum Heizen anspringen. Sitz- und Lenkradheizung wärmen dich direkt. Schalte bei beschlagenen Scheiben sofort die Lüftung ein und fahre erst los, wenn du freie Sicht hast.</p>
@@ -551,30 +903,154 @@
       <section class="chapter" id="lenkrad" tabindex="-1" data-keywords="lenkradtasten lenkrad knöpfe wippe sprachsteuerung siri mute telefon hörer kreis kreispfeile mode">
         <h2>Lenkradtasten</h2>
         <p class="lead">Links bedienst du Audio und Telefon. Rechts sitzen die Tasten für Kombiinstrument und Tempomat.</p>
-        <figure class="marked-photo">
-          <div class="photo-stage">
-            <img src="./bilder/lenkrad.webp" width="1440" height="1080" alt="Lenkrad mit Audio- und Telefontasten links sowie Bordcomputer- und Tempomattasten rechts." loading="lazy">
-            <a class="photo-pin" href="#lenkrad-mode" style="--x:28%;--y:38%" aria-label="Audioquelle wechseln">1</a>
-            <a class="photo-pin" href="#lenkrad-sender" style="--x:25%;--y:49%" aria-label="Titel- und Senderwippe">2</a>
-            <a class="photo-pin" href="#lenkrad-display" style="--x:76%;--y:44%" aria-label="Multifunktionsanzeige bedienen">3</a>
-            <a class="photo-pin" href="#tempomat-setzen" style="--x:83%;--y:51%" aria-label="Tempomat einschalten und Geschwindigkeit einstellen">4</a>
-            <a class="photo-pin" href="#tempomat-pause" style="--x:82%;--y:62%" aria-label="Tempomat pausieren und wieder aufnehmen">5</a>
-          </div>
-          <figcaption>Originalfoto des Lenkrads. Wähle eine Markierung für die Erklärung.</figcaption>
-        </figure>
+        <details class="photo-overview">
+          <summary>Ganzes Lenkrad anzeigen</summary>
+          <img src="./bilder/lenkrad.webp" width="1440" height="1080" alt="Ganzes Lenkrad mit beiden Tastenfeldern." loading="lazy">
+        </details>
         <h3>Links am Lenkrad</h3>
-        <dl>
-          <div><dt>Sprachsteuerung</dt><dd>Mit der Sprechtaste startest du die Sprachbedienung. Je nach Verbindung erreichst du auch den Sprachassistenten am Handy.</dd></div>
-          <div><dt id="lenkrad-mode" tabindex="-1">Kreispfeile · MODE</dt><dd>Oben rechts im linken Tastenfeld. Wechselt zwischen verfügbaren Audioquellen wie Radio, Bluetooth und USB.</dd></div>
-          <div><dt>Lautstärkewippe</dt><dd>Hoch oder runter für lauter und leiser. Zum Stummschalten die Wippe hineindrücken.</dd></div>
-          <div><dt id="lenkrad-sender" tabindex="-1">Titel-/Senderwippe</dt><dd>Wechselt bei Bluetooth oder USB den Titel und im Radio den gespeicherten Sender. Wenn scheinbar nichts passiert, teste die Wippe bei laufender Bluetooth-Musik oder mit mehreren gespeicherten Sendern.</dd></div>
-          <div><dt>Telefonhörer</dt><dd>Grün nimmt den Anruf an oder öffnet die Telefonfunktion. Rot beendet einen Anruf oder lehnt ihn ab.</dd></div>
+        <figure class="marked-photo">
+          <div class="photo-stage" style="--ratio:314/253;--photo-width:489.17%;--photo-x:-12.37%;--photo-y:-35.24%">
+            <img src="./bilder/lenkrad.webp" width="1440" height="1080" alt="Nahaufnahme der linken Lenkradtasten für Audio und Telefon." loading="lazy">
+            <a class="photo-pin" href="#lenkrad-mode" style="--x:73.57%;--y:24.9%" aria-label="Audioquelle wechseln"><span>1</span></a>
+            <a class="photo-pin" href="#lenkrad-lautstaerke" style="--x:31.53%;--y:49.8%" aria-label="Lautstärke und Stummschalten"><span>2</span></a>
+            <a class="photo-pin" href="#lenkrad-sender" style="--x:60.51%;--y:53.75%" aria-label="Titel- und Senderwippe"><span>3</span></a>
+          </div>
+          <figcaption>Linkes Tastenfeld. Die Ringe markieren Audioquelle, Lautstärke und Titelwahl.</figcaption>
+        </figure>
+        <dl class="controls-list">
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2694.74%;--symbol-x:-21.42%;--symbol-y:-40.1%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Sprachsteuerung</span>
+            </dt>
+            <dd>
+              Startet die Sprachbedienung. Je nach Verbindung erreichst du auch den Sprachassistenten am Handy.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:21.42%;--map-y:40.1%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · oben links</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="lenkrad-mode" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2694.74%;--symbol-x:-27.54%;--symbol-y:-40.71%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Kreispfeile · MODE</span>
+            </dt>
+            <dd>
+              Wechselt zwischen verfügbaren Audioquellen wie Radio, Bluetooth und USB.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:27.54%;--map-y:40.71%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · oben rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="lenkrad-lautstaerke" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2518.03%;--symbol-x:-19.14%;--symbol-y:-46.27%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Lautstärkewippe</span>
+            </dt>
+            <dd>
+              Hoch oder runter für lauter und leiser. Zum Stummschalten die Wippe hineindrücken.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:19.14%;--map-y:46.27%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · mittlere Reihe links</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="lenkrad-sender" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2477.42%;--symbol-x:-28.06%;--symbol-y:-47.14%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Titel- und Senderwippe</span>
+            </dt>
+            <dd>
+              Wechselt den Titel oder den gespeicherten Sender. Wenn scheinbar nichts passiert, teste die Wippe bei laufender Bluetooth-Musik oder mit mehreren gespeicherten Sendern.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:28.06%;--map-y:47.14%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · mittlere Reihe rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2792.73%;--symbol-x:-19.01%;--symbol-y:-52.26%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Grüner Hörer</span>
+            </dt>
+            <dd>
+              Nimmt den Anruf an oder öffnet die Telefonfunktion.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:19.01%;--map-y:52.26%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · unten links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2792.73%;--symbol-x:-25.2%;--symbol-y:-52.95%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Roter Hörer</span>
+            </dt>
+            <dd>
+              Beendet einen Anruf oder lehnt ihn ab.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:25.2%;--map-y:52.95%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad links · unten rechts</span>
+            </dd>
+          </div>
         </dl>
         <h3>Rechts am Lenkrad</h3>
-        <dl>
-          <div><dt id="lenkrad-display" tabindex="-1">Seiten · ▲/▼ · OK</dt><dd>Ansicht im <a href="#bordcomputer">Bordcomputer</a> wechseln, darin blättern und bestätigen.</dd></div>
-          <div><dt>Tempomat · RES+ · SET−</dt><dd><a href="#tempomat">Tempomat</a> einschalten, Geschwindigkeit speichern, ändern oder wieder aufnehmen.</dd></div>
-          <div><dt>Abstandstaste · ○</dt><dd>Die Abstandstaste ändert den Folgeabstand. Der Kreis unten rechts pausiert die Regelung.</dd></div>
+        <figure class="marked-photo">
+          <div class="photo-stage" style="--ratio:282/265;--photo-width:544.68%;--photo-x:-71.03%;--photo-y:-41.58%">
+            <img src="./bilder/lenkrad.webp" width="1440" height="1080" alt="Nahaufnahme der rechten Lenkradtasten für Bordcomputer und adaptiven Tempomat." loading="lazy">
+            <a class="photo-pin" href="#lenkrad-display" style="--x:28.01%;--y:17.74%" aria-label="Multifunktionsanzeige bedienen"><span>1</span></a>
+            <a class="photo-pin" href="#tempomat-setzen" style="--x:62.77%;--y:23.02%" aria-label="Tempomat einschalten und Geschwindigkeit einstellen"><span>2</span></a>
+            <a class="photo-pin" href="#lenkrad-abstand" style="--x:31.91%;--y:73.96%" aria-label="Folgeabstand einstellen"><span>3</span></a>
+            <a class="photo-pin" href="#tempomat-pause" style="--x:67.38%;--y:77.36%" aria-label="Tempomat pausieren und wieder aufnehmen"><span>4</span></a>
+          </div>
+          <figcaption>Rechtes Tastenfeld mit Bordcomputer und Tempomat.</figcaption>
+        </figure>
+        <dl class="controls-list">
+          <div>
+            <dt id="lenkrad-display" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2648.28%;--symbol-x:-76.24%;--symbol-y:-45.83%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Seitentaste</span>
+            </dt>
+            <dd>
+              Wechselt die Ansichten im <a href="#bordcomputer">Bordcomputer</a>.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:76.24%;--map-y:45.83%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · oben links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2327.27%;--symbol-x:-82.29%;--symbol-y:-46.96%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>MODE mit Tacho</span>
+            </dt>
+            <dd>
+              Schaltet den <a href="#tempomat">Tempomaten</a> ein.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:82.29%;--map-y:46.96%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · oben rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2048%;--symbol-x:-78.52%;--symbol-y:-52.95%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>OK und Pfeile</span>
+            </dt>
+            <dd>
+              Zum Blättern nach oben oder unten bewegen. Zum Bestätigen hineindrücken.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:78.52%;--map-y:52.95%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · mittlere Reihe links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1807.06%;--symbol-x:-86.85%;--symbol-y:-53.56%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>RES+ / SET−</span>
+            </dt>
+            <dd>
+              Geschwindigkeit setzen, ändern oder wieder aufnehmen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:86.85%;--map-y:53.56%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · mittlere Reihe rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="lenkrad-abstand" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:2694.74%;--symbol-x:-76.89%;--symbol-y:-59.03%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>Abstandstaste</span>
+            </dt>
+            <dd>
+              Schaltet den Folgeabstand des adaptiven Tempomaten durch.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:76.89%;--map-y:59.03%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · unten links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:3011.76%;--symbol-x:-83.33%;--symbol-y:-59.46%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>
+              <span>○ · Pausieren</span>
+            </dt>
+            <dd>
+              Pausiert die Regelung. <strong>RES+</strong> setzt sie fort.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:83.33%;--map-y:59.46%"><img src="./bilder/lenkrad.webp" alt="" loading="lazy"></span>Lenkrad rechts · unten rechts</span>
+            </dd>
+          </div>
         </dl>
       </section>
 
@@ -582,23 +1058,86 @@
         <h2>Schalter links unter dem Lenkrad</h2>
         <p class="lead">Hier sitzen die Schalter für Beleuchtung, Fahrassistenz, Tankklappe und den 12-Volt-Reset.</p>
         <figure class="marked-photo">
-          <div class="photo-stage">
-            <img src="./bilder/schalterfeld.webp" width="1440" height="1080" alt="Linkes Schalterfeld mit Leuchtweitenregler, Instrumentenhelligkeit, Assistenzschaltern, Batterie-Reset und Tankentriegelung." loading="lazy">
-            <a class="photo-pin" href="#bedienfeld-licht" style="--x:34%;--y:55%" aria-label="Leuchtweite und Instrumentenhelligkeit">1</a>
-            <a class="photo-pin" href="#bedienfeld-assistenz" style="--x:64%;--y:51%" aria-label="Totwinkel- und Spurhalteassistent">2</a>
-            <a class="photo-pin" href="#bedienfeld-reset" style="--x:77%;--y:51%" aria-label="12-Volt-Batterie-Reset">3</a>
-            <a class="photo-pin" href="#tanken-klappe" style="--x:39%;--y:91%" aria-label="Tankklappe entriegeln">4</a>
+          <div class="photo-stage" style="--ratio:1048/705;--photo-width:146.56%;--photo-x:-17.25%;--photo-y:-38.54%">
+            <img src="./bilder/schalterfeld.webp" width="1440" height="1080" alt="Nahaufnahme des linken Schalterfelds einschließlich Tankklappentaste darunter." loading="lazy">
+            <a class="photo-pin" href="#bedienfeld-licht" style="--x:14.79%;--y:31.91%" aria-label="Leuchtweite und Instrumentenhelligkeit"><span>1</span></a>
+            <a class="photo-pin" href="#bedienfeld-assistenz" style="--x:68.61%;--y:20.71%" aria-label="Totwinkel- und Spurhalteassistent"><span>2</span></a>
+            <a class="photo-pin" href="#bedienfeld-reset" style="--x:86.93%;--y:20.28%" aria-label="12-Volt-Batterie-Reset"><span>3</span></a>
+            <a class="photo-pin" href="#tanken-klappe" style="--x:31.97%;--y:88.51%" aria-label="Tankklappe entriegeln"><span>4</span></a>
           </div>
-          <figcaption>Originalfoto des Schalterfelds links unter dem Lenkrad. Wähle eine Markierung für die Erklärung.</figcaption>
+          <figcaption>Schalterfeld links unter dem Lenkrad.</figcaption>
         </figure>
-        <dl>
-          <div><dt id="bedienfeld-licht" tabindex="-1">Leuchtweite</dt><dd>Am Rädchen ganz links stellst du den Scheinwerferwinkel passend zur Beladung ein. Bei schwer beladenem Heck den Lichtkegel absenken.</dd></div>
-          <div><dt>Tachohelligkeit</dt><dd>Mit <strong>+</strong> oder <strong>−</strong> neben dem Rädchen stellst du die Instrumentenhelligkeit ein. Die Außenbeleuchtung ändert sich dadurch nicht.</dd></div>
-          <div><dt id="bedienfeld-assistenz" tabindex="-1">Totwinkelassistent</dt><dd>Die obere Taste mit zwei Autos schaltet die Totwinkelwarnung. Ein Symbol im Außenspiegel warnt vor Fahrzeugen im erfassten Bereich. Beim Blinken in deren Richtung kann ein Warnton dazukommen.</dd></div>
-          <div><dt>Spurhalteassistent</dt><dd>Die Taste mit dem Auto zwischen Fahrbahnlinien sitzt unter dem Totwinkelschalter. Bei erkannten Markierungen kann das System warnen und je nach Einstellung gegenlenken.</dd></div>
-          <div><dt>ESC OFF</dt><dd>Die Taste mit dem schleudernden Auto unten rechts schränkt die Stabilitäts- oder Traktionsregelung ein. Im normalen Fahrbetrieb eingeschaltet lassen.</dd></div>
-          <div><dt>Zapfsäule</dt><dd>Entriegelt die äußere <a href="#tanken">Tankklappe</a>. Den Deckel dahinter schraubst du von Hand auf.</dd></div>
-          <div><dt id="bedienfeld-reset" tabindex="-1">12V BATT RESET</dt><dd>Kann eine durch den Entladeschutz abgeschaltete 12-Volt-Versorgung wieder verbinden. Siehe <a href="#start-batterie">Starten bei ausgefallener 12-Volt-Versorgung</a>.</dd></div>
+        <dl class="controls-list">
+          <div>
+            <dt id="bedienfeld-licht" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1280%;--symbol-x:-26.69%;--symbol-y:-58.07%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>Leuchtweite</span>
+            </dt>
+            <dd>
+              Am Rädchen den Scheinwerferwinkel passend zur Beladung einstellen. Bei schwer beladenem Heck den Lichtkegel absenken.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:26.69%;--map-y:58.07%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · ganz links</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1181.54%;--symbol-x:-48.7%;--symbol-y:-58.42%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>Tachohelligkeit</span>
+            </dt>
+            <dd>
+              Mit <strong>+</strong> oder <strong>−</strong> die Helligkeit der Instrumente ändern.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:48.7%;--map-y:58.42%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · neben dem Rädchen</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="bedienfeld-assistenz" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1259.02%;--symbol-x:-63.74%;--symbol-y:-51.56%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>Totwinkelassistent</span>
+            </dt>
+            <dd>
+              Schaltet die Totwinkelwarnung. Ein Symbol im Außenspiegel warnt vor Fahrzeugen. Beim Blinken in deren Richtung kann ein Warnton dazukommen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:63.74%;--map-y:51.56%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · oben, zweite Taste von rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt id="bedienfeld-reset" tabindex="-1">
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1097.14%;--symbol-x:-76.3%;--symbol-y:-51.74%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>12V BATT RESET</span>
+            </dt>
+            <dd>
+              Kann die abgeschaltete 12-Volt-Versorgung wieder verbinden. Siehe <a href="#start-batterie">Starten bei ausgefallener 12-Volt-Versorgung</a>.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:76.3%;--map-y:51.74%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · oben rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1209.45%;--symbol-x:-63.09%;--symbol-y:-67.27%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>Spurhalteassistent</span>
+            </dt>
+            <dd>
+              Bei erkannten Markierungen kann das System warnen und je nach Einstellung gegenlenken.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:63.09%;--map-y:67.27%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · unter der Totwinkeltaste</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1181.54%;--symbol-x:-76.63%;--symbol-y:-66.58%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>ESC OFF</span>
+            </dt>
+            <dd>
+              Schränkt die Stabilitäts- oder Traktionsregelung ein. Im normalen Fahrbetrieb eingeschaltet lassen.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:76.63%;--map-y:66.58%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Schalterfeld · unten rechts</span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="control-symbol" aria-hidden="true" style="--zoom:1491.26%;--symbol-x:-39.19%;--symbol-y:-92.71%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>
+              <span>Tankklappe</span>
+            </dt>
+            <dd>
+              Entriegelt die äußere <a href="#tanken">Tankklappe</a>. Den Deckel dahinter schraubst du von Hand auf.
+              <span class="control-position"><span class="control-map" aria-hidden="true" style="--map-x:39.19%;--map-y:92.71%"><img src="./bilder/schalterfeld.webp" alt="" loading="lazy"></span>Einzeltaste unter dem Schalterfeld</span>
+            </dd>
+          </div>
         </dl>
       </section>
 
