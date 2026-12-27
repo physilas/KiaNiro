@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#163b34">
+  <meta name="application-name" content="Kia Niro · Schnellanleitung">
   <meta name="description" content="Die durchsuchbare Offline-Schnellanleitung für unseren Kia Niro Vollhybrid von 2019.">
   <title>Kia Niro · Schnellanleitung</title>
   <style>
@@ -48,20 +49,41 @@
       border-bottom: 1px solid #638077;
     }
     .vehicle { font-size: .9rem; font-weight: 650; color: #e0ebe0; }
-    .download {
+    .hero-actions, .dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+    .download, .button {
       display: inline-flex;
       align-items: center;
       gap: .55rem;
       color: var(--ink);
       background: var(--lime);
+      border: 1px solid transparent;
       padding: .55rem .9rem;
       border-radius: .55rem;
       font-size: .92rem;
       font-weight: 750;
       text-decoration: none;
     }
-    .download:hover { background: #f0ffb3; }
+    .download:hover, .button:hover { background: #f0ffb3; }
     .download span { font-size: 1.2em; }
+    .button.secondary { background: var(--surface); border-color: var(--line); }
+    .button.secondary:hover { background: var(--soft); }
+    .hero .button.secondary { color: var(--surface); background: transparent; border-color: #8da49a; }
+    .hero .button.secondary:hover { background: #295248; }
+    .button:disabled { opacity: .6; cursor: wait; }
+    dialog {
+      width: min(100% - 2rem, 27rem);
+      padding: 1.35rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1rem 3rem #162d2840;
+    }
+    dialog::backdrop { background: #162d2899; }
+    dialog h2 { font-size: 1.35rem; line-height: 1.2; margin-bottom: .6rem; }
+    dialog p { color: var(--muted); }
+    .dialog-actions { margin-top: 1rem; }
+    .update-status:not(:empty) { margin-top: .75rem; }
 
     .hero-copy { margin: clamp(1.7rem, 5vw, 3.2rem) 0 1.7rem; }
     h1 {
@@ -156,7 +178,7 @@
       .chapter-nav a { background: var(--surface); border: 1px solid var(--line); padding: .55rem .7rem; }
     }
     @media print {
-      .download, .search, .chapter-nav, footer a { display: none; }
+      .hero-actions, .search, .chapter-nav, footer a, dialog { display: none; }
       .wrap { width: 100%; }
       .hero { background: white; color: black; padding: 0; }
       .hero p, .vehicle { color: black; }
@@ -171,9 +193,12 @@
     <div class="wrap">
       <div class="hero-top">
         <p class="vehicle">Kia Niro · 2019 · Vollhybrid (HEV) · AGF00020</p>
-        <a class="download" href="./index.html" download="Kia-Niro-Schnellanleitung.html">
-          <span aria-hidden="true">↓</span> Für offline speichern
-        </a>
+        <div class="hero-actions">
+          <a class="download" href="./index.html" download="Kia-Niro-Schnellanleitung.html">
+            <span aria-hidden="true">↓</span> Für offline speichern
+          </a>
+          <button type="button" class="button secondary settings-button" hidden>Einstellungen</button>
+        </div>
       </div>
       <div class="hero-copy">
         <h1>Schnellanleitung</h1>
@@ -327,7 +352,30 @@
     </div>
   </footer>
 
+  <dialog id="einstellungen" aria-labelledby="einstellungen-titel">
+    <h2 id="einstellungen-titel">Einstellungen</h2>
+    <p>Beim Öffnen wird automatisch nach einer neuen Version gesucht.</p>
+    <p class="update-status" role="status"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="button check-update">Nach Updates suchen</button>
+      <button class="button secondary">Schließen</button>
+    </form>
+  </dialog>
+
+  <dialog id="update" aria-labelledby="update-titel" aria-describedby="update-hinweis">
+    <h2 id="update-titel">Update verfügbar</h2>
+    <p id="update-hinweis"></p>
+    <p class="update-status" role="status"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="button apply-update">Update laden</button>
+      <a class="button download-update" download="Kia-Niro-Schnellanleitung.html" hidden>Update herunterladen</a>
+      <button class="button secondary" autofocus>Später</button>
+    </form>
+  </dialog>
+
   <script>
+    // Capture the original document before search and dialogs change the DOM.
+    document.addEventListener('DOMContentLoaded', initializeUpdates);
     const searchForm = document.querySelector('.search');
     const searchInput = document.querySelector('#suche');
     const resetButton = document.querySelector('.reset');
@@ -397,12 +445,148 @@
     });
     window.addEventListener('hashchange', syncCurrentChapter);
     window.addEventListener('pageshow', filterChapters);
-    if (location.protocol === 'file:') {
-      document.querySelector('.download').hidden = true;
+    document.addEventListener('DOMContentLoaded', () => {
+      filterChapters();
+      syncCurrentChapter();
+      searchForm.hidden = false;
+      if (location.protocol === 'file:') {
+        document.querySelector('.download').hidden = true;
+      }
+    });
+
+    function initializeUpdates() {
+      const currentMarkup = document.documentElement.outerHTML;
+      const isLocalFile = location.protocol === 'file:';
+      const guideUrl = new URL('./index.html', location.href);
+      const releaseUrl = isLocalFile
+        ? 'https://raw.githubusercontent.com/physilas/KiaNiro/main/index.html'
+        : guideUrl.href;
+      const scopePath = new URL('./', guideUrl).pathname;
+      const cacheName = 'kia-niro-guide:' + scopePath;
+      const settings = document.querySelector('#einstellungen');
+      const settingsButton = document.querySelector('.settings-button');
+      const checkButton = settings.querySelector('.check-update');
+      const settingsStatus = settings.querySelector('[role="status"]');
+      const update = document.querySelector('#update');
+      const updateHint = update.querySelector('#update-hinweis');
+      const updateStatus = update.querySelector('[role="status"]');
+      const applyButton = update.querySelector('.apply-update');
+      const updateDownload = update.querySelector('.download-update');
+      const download = document.querySelector('.download');
+      let pendingCheck;
+      let newRelease;
+      let updateDownloadUrl;
+
+      function htmlResponse(markup) {
+        return new Response('<!doctype html>\n' + markup, {
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
+      }
+
+      async function enableOfflineWeb() {
+        if (isLocalFile || !('serviceWorker' in navigator) || !('caches' in window)) return;
+        const cache = await caches.open(cacheName);
+        if (!await cache.match(guideUrl)) {
+          await cache.put(guideUrl, htmlResponse(currentMarkup));
+        }
+        await navigator.serviceWorker.register('./service-worker.js');
+      }
+
+      async function findRelease() {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(releaseUrl, {
+            cache: 'no-store', credentials: 'omit', signal: controller.signal
+          });
+          if (!response.ok) throw new Error('Update-Datei nicht verfügbar');
+          const html = await response.text();
+          const release = new DOMParser().parseFromString(html, 'text/html');
+          if (release.querySelector('meta[name="application-name"]')?.content !== 'Kia Niro · Schnellanleitung') {
+            throw new Error('Erwartete Update-Datei fehlt');
+          }
+          const markup = release.documentElement.outerHTML;
+          return markup !== currentMarkup ? markup : null;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      async function checkForUpdate(manual = false) {
+        if (update.open) return;
+        if (manual) {
+          checkButton.disabled = true;
+          settingsStatus.textContent = 'Suche nach Updates …';
+        }
+        try {
+          pendingCheck ??= findRelease().finally(() => { pendingCheck = undefined; });
+          const release = await pendingCheck;
+          if (!release) {
+            if (manual) settingsStatus.textContent = 'Die Anleitung ist aktuell.';
+            return;
+          }
+          if (update.open) return;
+          newRelease = release;
+          if (isLocalFile) {
+            if (updateDownloadUrl) URL.revokeObjectURL(updateDownloadUrl);
+            updateDownloadUrl = URL.createObjectURL(new Blob(['<!doctype html>\n', release], { type: 'text/html;charset=utf-8' }));
+            updateDownload.href = updateDownloadUrl;
+          }
+          updateHint.textContent = isLocalFile
+            ? 'Lade die neue HTML-Datei herunter und öffne sie anschließend im Browser.'
+            : 'Möchtest du die neue Version der Anleitung jetzt laden?';
+          updateStatus.textContent = '';
+          settingsStatus.textContent = '';
+          if (settings.open) settings.close();
+          update.showModal();
+        } catch {
+          if (manual) settingsStatus.textContent = 'Updates konnten gerade nicht geprüft werden. Prüfe deine Internetverbindung und versuche es erneut.';
+        } finally {
+          if (manual) checkButton.disabled = false;
+        }
+      }
+
+      applyButton.hidden = isLocalFile;
+      updateDownload.hidden = !isLocalFile;
+      applyButton.addEventListener('click', async () => {
+        applyButton.disabled = true;
+        updateStatus.textContent = 'Update wird geladen …';
+        try {
+          if (navigator.serviceWorker?.controller) {
+            const cache = await caches.open(cacheName);
+            await cache.put(guideUrl, htmlResponse(newRelease));
+          }
+          location.reload();
+        } catch {
+          updateStatus.textContent = 'Das Update konnte nicht gespeichert werden. Versuche es erneut.';
+          applyButton.disabled = false;
+        }
+      });
+
+      if (!isLocalFile) {
+        // Save the displayed version even if a newer one is already on the server.
+        download.addEventListener('click', () => {
+          if (!download.href.startsWith('blob:')) {
+            download.href = URL.createObjectURL(new Blob(['<!doctype html>\n', currentMarkup], { type: 'text/html;charset=utf-8' }));
+          }
+        });
+      }
+      settingsButton.hidden = false;
+      settingsButton.addEventListener('click', () => {
+        settingsStatus.textContent = '';
+        settings.showModal();
+      });
+      checkButton.addEventListener('click', () => { void checkForUpdate(true); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void checkForUpdate();
+      });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) void checkForUpdate();
+      });
+      window.addEventListener('online', () => { void checkForUpdate(); });
+      void enableOfflineWeb().catch(() => { /* The guide also works without a page cache. */ });
+      void checkForUpdate();
     }
-    filterChapters();
-    syncCurrentChapter();
-    searchForm.hidden = false;
   </script>
 </body>
 </html>
