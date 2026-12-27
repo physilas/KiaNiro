@@ -260,12 +260,12 @@
     .energy-screen {
       padding: clamp(.55rem, 3vw, 1rem);
       color: #fff;
-      background: #101f30;
-      border: 1px solid #335571;
+      background: linear-gradient(160deg, #121922, #070a0f 65%);
+      border: 1px solid #384451;
       border-radius: var(--radius);
     }
-    .energy-screen-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; }
-    .energy-screen-header strong { font-size: .95rem; }
+    .energy-screen-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .7rem; }
+    .energy-screen-header strong { font: 650 .95rem/1.3 var(--mono); }
     .energy-ev {
       align-self: center;
       padding: .18rem .35rem;
@@ -275,7 +275,7 @@
       font: 750 .8rem/1 var(--mono);
     }
     .energy-map { display: block; width: 100%; max-width: 39rem; height: auto; margin: .15rem auto .3rem; }
-    .energy-status { padding: .55rem .65rem; background: #182f43; border-radius: .3rem; }
+    .energy-status { padding: .55rem .65rem; background: #141d28; border-radius: .3rem; }
     .energy-status strong { color: var(--cyan); }
     .energy-status p { color: #e4eef6; font-size: .91rem; line-height: 1.45; }
     .cluster-layout, .distance-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
@@ -878,7 +878,7 @@
         <h2>Hybridfunktionen</h2>
         <p class="lead">Der Niro HEV wechselt selbst zwischen Elektromotor und Benzinmotor oder nutzt beide zusammen.</p>
         <h3 id="hybrid-energiefluss" tabindex="-1">Energiefluss im Cockpit</h3>
-        <p>Mit der <a href="#lenkrad-display">Seitentaste und Wippe</a> im Kombiinstrument zur Ansicht <strong>Energiefluss</strong> wechseln. Die Ansicht zeigt den aktuellen Betriebszustand. Hier kannst du die elf im Handbuch beschriebenen Beispiele durchgehen.</p>
+        <p>Mit der <a href="#lenkrad-display">Seitentaste und Wippe</a> im Kombiinstrument zur Ansicht <strong>Energiefluss</strong> wechseln. Die Pfeile im Fahrzeug zeigen, ob gerade Antriebsenergie genutzt oder beim Verzögern zurückgewonnen wird.</p>
         <figure class="diagram">
           <figcaption>Schematische Nachbildung. Die Pfeile zeigen, in welche Richtung Energie fließt.</figcaption>
           <div class="energy-selector">
@@ -893,7 +893,6 @@
               <option value="engine-brake">Motorbremse</option>
               <option value="regen-charge">Rekuperation und Motor laden</option>
               <option value="regen-brake">Motorbremse und Rekuperation</option>
-              <option value="idle-charge">Akku im Stand laden</option>
               <option value="stop">Stillstand ohne Energiefluss</option>
             </select>
           </div>
@@ -902,14 +901,14 @@
               <strong>Energiefluss</strong>
               <span class="energy-ev" aria-label="EV-Anzeige aktiv" hidden>EV</span>
             </div>
-            <canvas class="energy-map" width="680" height="252" aria-hidden="true"></canvas>
+            <canvas class="energy-map" width="680" height="264" aria-hidden="true"></canvas>
             <div class="energy-status" role="status" aria-atomic="true">
               <strong class="energy-path">Akku → Räder</strong>
               <p class="energy-description">Der Elektromotor treibt die Räder mit Energie aus der Hybridbatterie an.</p>
             </div>
           </div>
         </figure>
-        <p class="source">Grundlage ist das <a href="https://www.manualslib.com/manual/1309158/Kia-Niro-2018.html?page=202#manual">Kia-Niro-Hybrid-Handbuch derselben Baureihe, S. 4-70 bis 4-71</a>. Die Grafik vereinfacht die Darstellung im Fahrzeug.</p>
+        <p class="source">Die Energiepfade orientieren sich am <a href="https://www.manualslib.com/manual/1309158/Kia-Niro-2018.html?page=202#manual">Kia-Niro-Hybrid-Handbuch derselben Baureihe, S. 4-70 bis 4-71</a>.</p>
         <h3>Woran du den Betrieb erkennst</h3>
         <dl>
           <div><dt>EV</dt><dd>Wenn die EV-Anzeige leuchtet, fährt das Auto gerade elektrisch. Der Benzinmotor kann sich automatisch zuschalten.</dd></div>
@@ -917,7 +916,7 @@
           <div><dt>Laden</dt><dd>Die Hybridbatterie wird im Fahrbetrieb geladen. Für den Vollhybrid brauchst du keinen Ladeanschluss.</dd></div>
         </dl>
         <h3>Warum der Benzinmotor von selbst startet</h3>
-        <p>Der Wagen kann den Motor etwa beim Beschleunigen, zum Heizen oder bei niedrigem Ladestand aus dem Stand zuschalten. Das ist bei leuchtender READY-Anzeige normal. Die Grafik für den Energiefluss im Kombiinstrument zeigt, welcher Antrieb gerade arbeitet.</p>
+        <p>Der Wagen kann den Benzinmotor etwa beim Beschleunigen oder für die Innenraumheizung automatisch zuschalten. Das ist bei leuchtender READY-Anzeige normal. Die Grafik für den Energiefluss im Kombiinstrument zeigt, welcher Antrieb gerade arbeitet.</p>
         <p class="tip">Früh vom Gas zu gehen gibt dem System Zeit für die Rückgewinnung. Bremse so stark, wie es die Situation verlangt.</p>
       </section>
 
@@ -1389,37 +1388,67 @@
         'engine-brake': [['raeder:motor'], 'Räder → Motor', 'Die Bremswirkung des Benzinmotors trägt zur Verzögerung bei.'],
         'regen-charge': [['motor:akku', 'raeder:akku'], 'Motor und Räder → Akku', 'Der Benzinmotor und die Rückgewinnung beim Verzögern liefern Energie zum Laden.'],
         'regen-brake': [['raeder:motor', 'raeder:akku'], 'Räder → Motor und Akku', 'Motorbremse und Rekuperation verzögern den Wagen. Die Rekuperation lädt den Akku.'],
-        'idle-charge': [['motor:akku'], 'Motor → Akku', 'Der Wagen steht. Der Benzinmotor läuft und lädt die Hybridbatterie.'],
         stop: [[], 'Kein Energiefluss', 'Der Wagen steht, ohne dass gerade Energie zwischen Motor, Rädern und Akku fließt.']
       };
-      const nodes = {
-        motor: { x: 141, y: 120, label: 'Motor' },
-        raeder: { x: 340, y: 207, label: 'Räder' },
-        akku: { x: 539, y: 120, label: 'Akku' }
+      const paths = {
+        'motor:akku': [[147, 132], [230, 132], [265, 120], [438, 120], [475, 135]],
+        'motor:raeder': [[126, 158], [133, 171], [164, 185]],
+        'akku:raeder': [[475, 156], [419, 173], [229, 173], [191, 186]]
       };
-      const car = new Path2D('M75 186 L62 174 L64 145 Q68 130 102 121 L153 110 L217 62 Q233 50 263 49 H407 Q435 51 459 67 L516 104 L569 110 Q610 116 619 142 L622 169 L607 184 H581 Q569 156 534 156 Q503 156 488 186 H192 Q179 156 146 156 Q114 156 102 186 Z');
+      const body = new Path2D('M57 191 Q43 182 46 163 L52 139 Q63 124 110 116 L155 107 L217 65 Q238 50 269 49 L390 49 Q425 50 451 62 L511 94 L559 103 Q605 113 624 137 L635 170 Q640 185 625 195 L579 198 A44 44 0 0 0 493 199 H209 A44 44 0 0 0 123 198 Z');
+      const windows = new Path2D('M172 106 L228 69 Q241 60 269 59 H384 Q421 60 446 73 L497 101 L448 108 H180 Z');
+      const motor = new Path2D('M91 125 H104 V118 H122 V124 H137 V131 H148 V151 H138 L131 158 H99 L93 151 H87 V136 H91 Z');
 
-      function drawArrow(from, to) {
-        const angle = Math.atan2(to.y - from.y, to.x - from.x);
+      function drawWheel(x, active) {
+        const y = 201;
+        context.save();
+        context.translate(x, y);
+        context.beginPath();
+        context.arc(0, 0, 33, 0, Math.PI * 2);
+        context.fillStyle = '#090c10';
+        context.fill();
+        context.strokeStyle = active ? '#86e5ff' : '#52626f';
+        context.lineWidth = active ? 3 : 2;
+        context.stroke();
+        context.beginPath();
+        context.arc(0, 0, 23, 0, Math.PI * 2);
+        context.fillStyle = active ? '#173a4a' : '#17202a';
+        context.fill();
+        for (let spoke = 0; spoke < 6; spoke += 1) {
+          context.rotate(Math.PI / 3);
+          context.beginPath();
+          context.moveTo(6, 0);
+          context.lineTo(22, 0);
+          context.stroke();
+        }
+        context.beginPath();
+        context.arc(0, 0, 6, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+      }
+
+      function drawArrow(points) {
+        const last = points.at(-1);
+        const previous = points.at(-2);
+        const angle = Math.atan2(last[1] - previous[1], last[0] - previous[0]);
         const dx = Math.cos(angle);
         const dy = Math.sin(angle);
-        const horizontal = Math.abs(dy) < .1;
-        const offset = horizontal ? 78 : 74;
-        const startX = from.x + dx * offset;
-        const startY = from.y + dy * offset;
-        const endX = to.x - dx * offset;
-        const endY = to.y - dy * offset;
+        const [endX, endY] = last;
+        context.save();
         context.beginPath();
-        context.moveTo(startX, startY);
-        context.lineTo(endX, endY);
+        context.moveTo(...points[0]);
+        for (const point of points.slice(1)) context.lineTo(...point);
         context.lineTo(endX - dx * 14 + dy * 8, endY - dy * 14 - dx * 8);
         context.moveTo(endX, endY);
         context.lineTo(endX - dx * 14 - dy * 8, endY - dy * 14 + dx * 8);
-        context.strokeStyle = '#80dfff';
+        context.strokeStyle = '#92ecff';
+        context.shadowColor = '#368aaf';
+        context.shadowBlur = 10;
         context.lineWidth = 5;
         context.lineCap = 'round';
         context.lineJoin = 'round';
         context.stroke();
+        context.restore();
       }
 
       function showEnergyState() {
@@ -1429,37 +1458,54 @@
         ev.hidden = selector.value !== 'electric';
         if (!context) return;
 
-        context.clearRect(0, 0, 680, 252);
-        context.fillStyle = '#152c41';
-        context.strokeStyle = '#49687e';
-        context.lineWidth = 3;
-        context.fill(car);
-        context.stroke(car);
-        for (const x of [147, 535]) {
-          context.beginPath();
-          context.arc(x, 192, 26, 0, Math.PI * 2);
-          context.stroke();
+        context.clearRect(0, 0, 680, 264);
+        const paint = context.createLinearGradient(0, 51, 0, 214);
+        paint.addColorStop(0, '#50616f');
+        paint.addColorStop(.52, '#28343e');
+        paint.addColorStop(1, '#121920');
+        context.fillStyle = paint;
+        context.strokeStyle = '#64717f';
+        context.lineWidth = 2.5;
+        context.fill(body);
+        context.stroke(body);
+        context.fillStyle = '#141e29';
+        context.strokeStyle = '#596975';
+        context.fill(windows);
+        context.stroke(windows);
+        context.beginPath();
+        context.moveTo(331, 60);
+        context.lineTo(327, 107);
+        context.moveTo(413, 64);
+        context.lineTo(423, 105);
+        context.moveTo(227, 177);
+        context.lineTo(481, 177);
+        context.stroke();
+
+        const active = new Set(routes.flatMap(route => route.split(':')));
+        drawWheel(166, active.has('raeder'));
+        drawWheel(535, false);
+        context.fillStyle = active.has('motor') ? '#3d7488' : '#202d37';
+        context.strokeStyle = active.has('motor') ? '#bcefff' : '#62737f';
+        context.fill(motor);
+        context.stroke(motor);
+        context.beginPath();
+        context.moveTo(104, 132);
+        context.lineTo(132, 132);
+        context.moveTo(104, 141);
+        context.lineTo(132, 141);
+        context.stroke();
+
+        context.strokeStyle = active.has('akku') ? '#bcefff' : '#62737f';
+        context.strokeRect(476, 124, 54, 41);
+        context.fillStyle = active.has('akku') ? '#7ddcf3' : '#485762';
+        for (let cell = 0; cell < 5; cell += 1) {
+          context.fillRect(481 + cell * 9, 130, 6, 29);
         }
 
-        const active = new Set();
         for (const route of routes) {
           const [from, to] = route.split(':');
-          active.add(from);
-          active.add(to);
-          drawArrow(nodes[from], nodes[to]);
-        }
-        for (const [id, { x, y, label }] of Object.entries(nodes)) {
-          const enabled = active.has(id);
-          context.fillStyle = enabled ? '#204960' : '#192d3e';
-          context.fillRect(x - 63, y - 25, 126, 50);
-          context.strokeStyle = enabled ? '#80dfff' : '#49687e';
-          context.lineWidth = 2;
-          context.strokeRect(x - 63, y - 25, 126, 50);
-          context.fillStyle = enabled ? '#eff9ff' : '#afc1ce';
-          context.font = '650 28px system-ui, sans-serif';
-          context.textAlign = 'center';
-          context.textBaseline = 'middle';
-          context.fillText(label, x, y + 1);
+          const path = paths[route] || [...paths[to + ':' + from]].reverse();
+          drawArrow(path);
         }
       }
 
