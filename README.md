@@ -14,6 +14,6 @@ Das Inhaltsverzeichnis führt zu einzelnen Kapitelansichten. Texte, Suche und De
 
 Das [Web-App-Manifest](manifest.webmanifest) beschreibt die App für die Installation über das Browsermenü. Der [Service Worker](service-worker.js) hält die zuletzt bestätigte Fassung für den Offline-Zugriff vor. Für Updates wird die ausgelieferte HTML-Datei verglichen. Änderungen an der Anleitung brauchen keine zusätzliche Versionsnummer.
 
-Eigene Fotos lassen sich direkt im passenden Kapitel mit `<figure>` und einem `<img>` mit beschreibendem Alternativtext ergänzen. Damit die Fotos offline sichtbar bleiben, können sie als Data-URLs eingebettet werden.
+Die eigenen Cockpitfotos und die Fahrzeugillustration liegen in [`bilder/`](bilder/). Ein Foto lässt sich mit `<figure>` und `<img>` mit beschreibendem Alternativtext einbinden. Die App speichert diese Bilder im Offline-Cache. Beim Austausch eines Bildes einen neuen Dateinamen verwenden und den Bildpfad im Kapitel ändern, damit die App die neue Fassung erkennt.
 
 Die Bedienelemente können je nach Ausstattung abweichen. Tastenbezeichnungen und Abläufe beim nächsten Abgleich mit dem Fahrzeug präzisieren.

@@ -84,7 +84,24 @@
     .hero .button.secondary:hover { background: #243a50; }
     .button:disabled { opacity: .6; cursor: wait; }
 
-    .hero-content { padding-block: clamp(1.35rem, 4vw, 2.65rem); }
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 34%);
+      grid-template-areas: "title car" "search car";
+      align-items: center;
+      column-gap: 1.5rem;
+      padding-block: clamp(1.35rem, 4vw, 2.65rem);
+    }
+    .hero-copy { grid-area: title; }
+    .hero-car {
+      grid-area: car;
+      margin: 0;
+      overflow: clip;
+      border: 1px solid #6fa7cc80;
+      border-radius: var(--radius);
+      background: var(--navy);
+    }
+    .hero-car img { display: block; width: 100%; height: auto; }
     .vehicle { color: var(--cyan); font: 650 .82rem/1.5 var(--mono); letter-spacing: .03em; }
     h1 {
       font-size: clamp(2.15rem, 6vw, 4.65rem);
@@ -93,7 +110,7 @@
       margin-top: .35rem;
       overflow-wrap: anywhere;
     }
-    .search { margin-top: 1.15rem; max-width: 39rem; }
+    .search { grid-area: search; margin-top: 1.15rem; max-width: 39rem; }
     .search label { display: block; font-size: .88rem; font-weight: 680; margin-bottom: .35rem; }
     .search-row { display: flex; gap: .5rem; }
     .search input {
@@ -106,8 +123,8 @@
       color: var(--ink);
       background: var(--surface);
     }
-    .detail-view .hero-content { padding-block: .9rem 1rem; }
-    .detail-view .hero-copy { display: none; }
+    .detail-view .hero-content { display: block; padding-block: .9rem 1rem; }
+    .detail-view :is(.hero-copy, .hero-car) { display: none; }
     .detail-view .search { margin-top: 0; }
 
     main { padding-block: clamp(1.2rem, 3vw, 2rem) 2.8rem; }
@@ -166,14 +183,80 @@
     .chapter figure { margin: 1rem 0 0; }
     .chapter img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
     .chapter figcaption, .source { margin-top: .5rem; color: var(--muted); font-size: .86rem; }
+    .photo-stage { position: relative; }
+    .photo-pin {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      width: clamp(1.5rem, 4vw, 2.1rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 0 0 2px #101f3090;
+      font: 750 .8rem/1 var(--mono);
+      text-decoration: none;
+    }
+    .photo-pin:hover, .photo-pin:focus-visible { background: var(--cyan); color: var(--navy); }
+    .photo-pin:focus-visible { outline-color: #fff; }
+    .chapter :target:not(.chapter) { background: var(--soft); }
+    .diagram {
+      display: grid;
+      gap: .75rem;
+      padding: clamp(.85rem, 2.5vw, 1.25rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+    .diagram figcaption { margin-top: 0; }
+    .flow { display: grid; gap: .55rem; }
+    .flow-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: .4rem;
+    }
+    .flow-row strong { text-align: center; padding: .5rem .3rem; background: #fff; border: 1px solid var(--line); }
+    .flow-row span { color: var(--blue); font: 800 1rem var(--mono); }
+    .cluster-layout, .distance-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+    .cluster-layout div {
+      display: grid;
+      gap: .25rem;
+      align-content: center;
+      text-align: center;
+      line-height: 1.25;
+      min-height: 4.7rem;
+      padding: .55rem .25rem;
+      color: #fff;
+      background: var(--navy);
+      border-radius: .35rem;
+      overflow-wrap: anywhere;
+    }
+    .cluster-layout small { color: var(--cyan); font-family: var(--mono); }
+    .distance-band div {
+      display: grid;
+      gap: .15rem;
+      min-width: 0;
+      padding: .55rem .25rem;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid #af3650;
+      line-height: 1.3;
+    }
+    .distance-band div:nth-child(2) { border-top-color: #a76b14; }
+    .distance-band div:nth-child(3) { border-top-color: #27719c; }
+    .distance-band span { color: var(--muted); font-size: .82rem; }
+    .chapter .body-copy { margin-top: .55rem; }
     .chapter dl { margin: 0; }
     .chapter dl div { display: grid; grid-template-columns: minmax(7rem, 25%) 1fr; gap: .75rem; padding: .6rem 0; }
     .chapter dl div + div { border-top: 1px solid var(--line); }
     dt { font-weight: 750; overflow-wrap: anywhere; }
     dd { margin: 0; }
-    .distances { width: 100%; border-collapse: collapse; }
-    .distances :is(th, td) { padding: .63rem .55rem; border-bottom: 1px solid var(--line); text-align: left; }
-    .distances thead { background: var(--soft); }
 
     dialog {
       width: min(100% - 2rem, 28rem);
@@ -191,12 +274,16 @@
     .update-status:not(:empty) { margin-top: .75rem; }
 
     @media (max-width: 40rem) {
+      .hero-content { grid-template-columns: 1fr; grid-template-areas: "title" "search" "car"; row-gap: 1rem; }
+      .hero-content .search { margin-top: 0; }
+      .hero-car { max-width: 24rem; max-height: 10rem; }
+      .hero-car img { height: 100%; max-height: 10rem; object-fit: cover; object-position: center 54%; }
       .topics { grid-template-columns: minmax(0, 1fr); }
       .topic a { padding-block: .65rem; }
       .chapter dl div { grid-template-columns: minmax(6.5rem, 28%) 1fr; gap: .55rem; }
     }
     @media print {
-      .settings-button, .search, .chapter-nav, dialog { display: none; }
+      .settings-button, .search, .chapter-nav, .photo-pin, dialog { display: none; }
       .wrap { width: 100%; }
       .hero, .hero .vehicle { background: white; color: black; }
       main { padding-block: 1rem; }
@@ -216,6 +303,9 @@
           <p class="vehicle">2019 / Vollhybrid (HEV) / AGF00020</p>
           <h1>Schnellanleitung</h1>
         </div>
+        <figure class="hero-car">
+          <img src="./bilder/niro-illustration.webp" width="960" height="640" alt="Illustration eines weißen Kia Niro vor dunkelblauem Hintergrund">
+        </figure>
         <form class="search" role="search" hidden>
           <label for="suche">Anleitung durchsuchen</label>
           <div class="search-row">
@@ -292,7 +382,7 @@
         <h3 id="start-batterie" tabindex="-1">Wenn die 12-Volt-Versorgung ausgefallen ist</h3>
         <ol>
           <li>Öffne bei Bedarf die Fahrertür mit dem mechanischen Schlüssel.</li>
-          <li>Drücke <strong>12V BATT RESET</strong> links unter dem Lenkrad und starte anschließend zügig mit getretener Bremse. Prüfe, ob <strong>READY</strong> leuchtet.</li>
+          <li>Drücke <strong>12V BATT RESET</strong> links unter dem Lenkrad und starte anschließend zügig mit getretener Bremse. Prüfe, ob <strong>READY</strong> leuchtet. Wenn die Anzeige fehlt, halte die Bremse fest, prüfe die Stellung <strong>P</strong> und beachte die Meldung im Kombiinstrument.</li>
           <li>Wenn der Wagen nicht fahrbereit wird, schau in die Betriebsanleitung oder ruf die Pannenhilfe. Drücke die Reset-Taste nicht wiederholt ohne anschließenden Start.</li>
         </ol>
         <p class="tip">In geschlossenen Räumen das Auto nicht in READY stehen lassen. Der Benzinmotor kann jederzeit anlaufen.</p>
@@ -301,35 +391,56 @@
       <section class="chapter" id="tanken" tabindex="-1" data-keywords="benzin super e5 e10 oktan kraftstoff tankklappe tankdeckel tankstelle zapfsäule sprit nachfüllen">
         <h2>Tanken</h2>
         <p class="lead">Unser Kia Niro tankt <strong>Super E10</strong> (95 Oktan).</p>
+        <h3 id="tanken-klappe" tabindex="-1">An der Zapfsäule</h3>
         <ol>
-          <li>Auto abstellen, Feststellbremse betätigen und das Hybridsystem ganz ausschalten. <strong>READY</strong> muss aus sein.</li>
-          <li>Die Taste mit der Zapfsäule links unter dem Lenkrad drücken, die Tankklappe öffnen und den Tankdeckel abschrauben.</li>
-          <li>Beim ersten automatischen Stopp der Zapfpistole aufhören. Den Deckel festschrauben, bis er einmal klickt, und die Tankklappe schließen.</li>
+          <li>Stell den Wagen ab, leg <strong>P</strong> ein und betätige die Feststellbremse. Schalte das Hybridsystem ganz aus. <strong>READY</strong> muss erloschen sein.</li>
+          <li>Drück unter dem linken Schalterfeld auf die einzelne <a href="#bedienfeld">Taste mit der Zapfsäule</a>. Öffne die Tankklappe und dreh den Deckel gegen den Uhrzeigersinn ab.</li>
+          <li>Wähle die Zapfpistole, die mit <strong>Super E10</strong> gekennzeichnet ist. Hör beim ersten automatischen Klick der Zapfpistole auf.</li>
+          <li>Dreh den Tankdeckel im Uhrzeigersinn fest, bis er einmal klickt. Drück die äußere Klappe zu.</li>
         </ol>
+        <h3>Wenn sich die Klappe nicht öffnet</h3>
+        <p>Prüf zuerst, ob du die einzelne Zapfsäulentaste unter der Schalterleiste erwischt hast. Ist die Klappe angefroren, löse das Eis vorsichtig von außen. Hebel sie nicht mit einem Werkzeug auf.</p>
       </section>
 
       <section class="chapter" id="tempomat" tabindex="-1" data-keywords="cruise control geschwindigkeitsregelanlage geschwindigkeit halten abstandstempomat acc scc limiter set res cancel lenkrad">
         <h2>Tempomat</h2>
         <p class="lead">Der adaptive Tempomat regelt die gespeicherte Geschwindigkeit und passt sie an ein vorausfahrendes Fahrzeug an.</p>
+        <p class="body-copy">Auf dem <a href="#lenkrad">Foto des Lenkrads</a> sind die Tasten rechts markiert.</p>
+        <h3 id="tempomat-setzen" tabindex="-1">Einschalten und einstellen</h3>
         <ol>
-          <li>Rechts am Lenkrad den Tempomat einschalten. Bei der gewünschten Geschwindigkeit <strong>SET−</strong> drücken. Im Kombiinstrument erscheint die gespeicherte Geschwindigkeit.</li>
-          <li>Mit <strong>RES+</strong> oder <strong>SET−</strong> die gespeicherte Geschwindigkeit ändern. Die Abstandstaste mit Fahrzeugsymbol schaltet durch vier Abstände. Stufe 4 ist der größte Abstand.</li>
-          <li>Zum Pausieren die runde Taste <strong>○ (CANCEL)</strong> drücken oder bremsen. Mit <strong>RES+</strong> kannst du die gespeicherte Geschwindigkeit wieder aufnehmen, wenn sie zur aktuellen Situation passt.</li>
+          <li>Rechts oben am Lenkrad die Taste <strong>MODE</strong> mit dem Tachosymbol drücken. Im Kombiinstrument erscheint die Tempomat-Anzeige.</li>
+          <li>Fahre die gewünschte Geschwindigkeit und drücke die rechte Wippe auf <strong>SET−</strong>. Prüfe, welche Geschwindigkeit angezeigt wird.</li>
+          <li>Ändere die Sollgeschwindigkeit mit <strong>RES+</strong> oder <strong>SET−</strong>. Die Abstandstaste unten links im rechten Tastenfeld führt durch vier Stufen. Stufe 4 ist der größte Folgeabstand.</li>
         </ol>
-        <p class="tip">Der Abstand in Metern ändert sich mit der Geschwindigkeit. Beobachte den Verkehr und bleib bremsbereit. Die Spurhaltefunktion wird separat bedient.</p>
+        <h3 id="tempomat-pause" tabindex="-1">Pausieren, fortsetzen und ausschalten</h3>
+        <p>Die runde Taste <strong>○</strong> unten rechts oder ein Tritt auf die Bremse pausiert die Regelung. <strong>RES+</strong> ruft die vorher eingestellte Geschwindigkeit wieder auf. Prüfe vor dem Fortsetzen, ob sie zur aktuellen Situation passt. Zum vollständigen Ausschalten nutze die Tempomat-Taste und prüfe, ob die Anzeige erlischt.</p>
+        <p class="tip">Der Abstand in Metern ändert sich mit der Geschwindigkeit. Bei schlechter Sicht, rutschiger Fahrbahn oder dichtem, wechselndem Verkehr regelst du das Tempo selbst. Der Tempomat übernimmt keine Spurführung.</p>
       </section>
 
       <section class="chapter" id="navigation" tabindex="-1" data-keywords="navi maps android auto apple carplay handy smartphone adresse route karte infotainment usb bluetooth">
         <h2>Navigation</h2>
         <p class="lead">Gib das Ziel vor der Abfahrt ein.</p>
+        <figure class="marked-photo">
+          <div class="photo-stage">
+            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Mittelkonsole mit Radio- und Navigationsleiste oben, Klimatasten darunter und USB-Anschluss unten." loading="lazy">
+            <a class="photo-pin" href="#navigation-medien" style="--x:34%;--y:31%" aria-label="Radio und Medien">1</a>
+            <a class="photo-pin" href="#navigation-tasten" style="--x:80%;--y:31%" aria-label="Karte und Zieleingabe">2</a>
+            <a class="photo-pin" href="#licht-warnblinker" style="--x:58%;--y:42%" aria-label="Warnblinker">3</a>
+            <a class="photo-pin" href="#navigation-usb" style="--x:49%;--y:92%" aria-label="USB-Anschluss">4</a>
+          </div>
+          <figcaption>Originalfoto der Mittelkonsole. Wähle eine Markierung für die Erklärung.</figcaption>
+        </figure>
+        <h3>Ein Ziel eingeben</h3>
         <ol>
-          <li>Beim eingebauten Navi die Navigation am Bildschirm öffnen, Adresse oder Ziel suchen und die Route starten.</li>
-          <li>Falls <strong>Apple CarPlay</strong> oder <strong>Android Auto</strong> verfügbar ist, das Handy am Daten-USB-Anschluss verbinden, die Freigabe bestätigen und die Karten-App am Bildschirm öffnen.</li>
+          <li>Drücke <strong>NAV</strong> und öffne die Zieleingabe. Wähle oder suche Ort, Straße und Hausnummer.</li>
+          <li>Prüfe auf der Karte, ob das Ziel stimmt, und starte die Route. <strong>MAP</strong> bringt dich zurück zur Kartenansicht.</li>
         </ol>
+        <h3>Handy verbinden</h3>
+        <p>Für kabelgebundenes <strong>Apple CarPlay</strong> oder <strong>Android Auto</strong> verbinde das entsperrte Handy mit dem USB-Datenanschluss unter der Klimaleiste. Bestätige die Freigabe am Handy und öffne die Karten-App am Bildschirm. Über <strong>SETUP</strong> erreichst du die Bluetooth-Einstellungen für Telefon und Audio.</p>
         <h3 id="navigation-tasten" tabindex="-1">Tasten am Bildschirm</h3>
         <dl>
           <div><dt>MAP / NAV</dt><dd><strong>MAP</strong> öffnet die Karte, <strong>NAV</strong> die Zieleingabe und Routenoptionen.</dd></div>
-          <div><dt>RADIO / MEDIA</dt><dd>Radio oder eine Medienquelle wie Bluetooth, USB oder AUX öffnen.</dd></div>
+          <div><dt id="navigation-medien" tabindex="-1">RADIO / MEDIA</dt><dd>Radio oder eine Medienquelle wie Bluetooth, USB oder AUX öffnen.</dd></div>
           <div><dt>Drehregler</dt><dd>Links die Lautstärke einstellen oder den Ton durch Drücken ein- und ausschalten. Rechts je nach Ansicht die Frequenz ändern oder durch Listen blättern.</dd></div>
           <div><dt>SEEK / TRACK</dt><dd>Nach einem Sender suchen oder zum vorherigen bzw. nächsten Titel wechseln.</dd></div>
           <div><dt>☆ / SETUP</dt><dd>Der Stern öffnet den konfigurierten Schnellzugriff. Unter <strong>SETUP</strong> findest du etwa Bluetooth-, Klang- und Anzeigeeinstellungen.</dd></div>
@@ -337,29 +448,42 @@
         </dl>
         <h3>Anschlüsse unter der Mittelkonsole</h3>
         <dl>
-          <div><dt>USB / AUX</dt><dd>USB für Musik, Laden und kabelgebundenes CarPlay oder Android Auto. AUX ist der analoge Audioeingang.</dd></div>
+          <div><dt id="navigation-usb" tabindex="-1">USB / AUX</dt><dd>USB für Musik, Laden und kabelgebundenes CarPlay oder Android Auto. AUX ist der analoge Audioeingang.</dd></div>
           <div><dt>12 V / 180 W</dt><dd>Die beiden Steckdosen sind mit bis zu 180 W je Anschluss beschriftet.</dd></div>
           <div><dt>PASSENGER AIR BAG</dt><dd>Statusanzeige für den Beifahrerairbag.</dd></div>
         </dl>
-        <p class="tip">Wenn das Handy nur lädt, prüfe, ob du den Datenanschluss und ein datenfähiges USB-Kabel verwendest.</p>
+        <p class="tip">Wenn das Handy nur lädt, probiere ein datenfähiges USB-Kabel am Anschluss neben AUX. Prüfe anschließend am entsperrten Handy, ob eine Freigabe auf Bestätigung wartet.</p>
       </section>
 
       <section class="chapter" id="klima" tabindex="-1" data-keywords="klimaanlage klimatisierung lüftung heizung gebläse kühlen beschlagen beschlag entfrosten defrost frontscheibe heckscheibenheizung umluft ac auto">
         <h2>Klimaanlage</h2>
         <p class="lead">Bei Klimaautomatik Temperatur einstellen und <strong>AUTO</strong> wählen. Sonst Gebläse, Temperatur und Luftverteilung von Hand regeln.</p>
+        <figure class="marked-photo">
+          <div class="photo-stage">
+            <img src="./bilder/mittelkonsole.webp" width="1440" height="1080" alt="Klimaleiste der Mittelkonsole mit AUTO, FRONT, REAR, A/C, Umluft und SYNC." loading="lazy">
+            <a class="photo-pin" href="#klima-fahrer" style="--x:13%;--y:66%" aria-label="DRIVER ONLY">1</a>
+            <a class="photo-pin" href="#klima-scheiben" style="--x:33%;--y:65%" aria-label="Front- und Heckscheibe freimachen">2</a>
+            <a class="photo-pin" href="#klima-umluft" style="--x:59%;--y:66%" aria-label="Klimakompressor und Umluft">3</a>
+            <a class="photo-pin" href="#klima-sync" style="--x:83%;--y:65%" aria-label="Temperatur und SYNC">4</a>
+          </div>
+          <figcaption>Originalfoto der Mittelkonsole mit der Klimaleiste. Wähle eine Markierung für die Erklärung.</figcaption>
+        </figure>
+        <h3 id="klima-scheiben" tabindex="-1">Beschlagene Scheiben freimachen</h3>
         <ol>
-          <li>Zum Kühlen <strong>A/C</strong> einschalten und die gewünschte Temperatur einstellen.</li>
-          <li>Bei beschlagener Frontscheibe die Frontscheiben-Taste bzw. den Luftstrom zur Frontscheibe wählen. Umluft ausschalten und bei Bedarf das Gebläse höher stellen.</li>
-          <li>Für die Heckscheibe die separate Heckscheibenheizung einschalten.</li>
+          <li>Drücke <strong>FRONT</strong> links neben <strong>REAR</strong>. Der Luftstrom richtet sich auf die Frontscheibe.</li>
+          <li>Wähle Frischluft, falls noch Umluft aktiv ist. Die Klimaanlage entfeuchtet auch bei warm eingestellter Luft. Erhöhe bei Bedarf das Gebläse.</li>
+          <li>Drücke <strong>REAR</strong>, wenn auch die Heckscheibe beschlagen ist. Fahre erst los, wenn alle Scheiben freie Sicht bieten.</li>
         </ol>
+        <h3>Temperatur im Alltag einstellen</h3>
+        <p>Dreh links auf deine Wunschtemperatur und drücke <strong>AUTO</strong>. Mit <strong>SYNC</strong> stellst du beide Seiten gleich ein. Wenn du allein fährst, kannst du <strong>DRIVER ONLY</strong> nutzen. Bei sommerlicher Hitze <strong>A/C</strong> eingeschaltet lassen.</p>
         <h3 id="klima-tasten" tabindex="-1">Tasten der Zweizonen-Klimaautomatik</h3>
         <dl>
-          <div><dt>Temperatur / SYNC</dt><dd>Links stellst du die Temperatur für die Fahrerseite ein, rechts für die Beifahrerseite. <strong>SYNC</strong> übernimmt die Fahrereinstellung für beide Seiten.</dd></div>
+          <div><dt id="klima-sync" tabindex="-1">Temperatur / SYNC</dt><dd>Links stellst du die Temperatur für die Fahrerseite ein, rechts für die Beifahrerseite. <strong>SYNC</strong> übernimmt die Fahrereinstellung für beide Seiten.</dd></div>
           <div><dt>AUTO / OFF</dt><dd><strong>AUTO</strong> regelt Gebläse und Luftverteilung automatisch. <strong>OFF</strong> schaltet die Klimaregelung aus.</dd></div>
           <div><dt>FRONT / REAR</dt><dd><strong>FRONT</strong> richtet den Luftstrom auf die Windschutzscheibe. <strong>REAR</strong> schaltet die elektrische Heckscheibenheizung und, falls vorhanden, die Spiegelheizung ein.</dd></div>
-          <div><dt>A/C / Umluft</dt><dd><strong>A/C</strong> kann auch bei warmer Einstellung die Luft entfeuchten. Das Auto mit Kreispfeil schaltet zwischen Frischluft und Umluft um.</dd></div>
+          <div><dt id="klima-umluft" tabindex="-1">A/C / Umluft</dt><dd><strong>A/C</strong> kann auch bei warmer Einstellung die Luft entfeuchten. Das Auto mit Kreispfeil schaltet zwischen Frischluft und Umluft um.</dd></div>
           <div><dt>Luftverteilung / Lüfter</dt><dd>Mit dem Sitzsymbol wählst du den Luftstrom nach Gesicht, Fußraum oder Scheibe. Die Ventilatortasten ändern die Gebläsestärke.</dd></div>
-          <div><dt>DRIVER ONLY / CLIMATE</dt><dd><strong>DRIVER ONLY</strong> konzentriert die Klimatisierung auf den Fahrerbereich. <strong>CLIMATE</strong> zeigt die Klimaeinstellungen am Bildschirm.</dd></div>
+          <div><dt id="klima-fahrer" tabindex="-1">DRIVER ONLY / CLIMATE</dt><dd><strong>DRIVER ONLY</strong> konzentriert die Klimatisierung auf den Fahrerbereich. <strong>CLIMATE</strong> zeigt die Klimaeinstellungen am Bildschirm.</dd></div>
         </dl>
         <h3>Heizen im Vollhybrid</h3>
         <p>Du kannst die Wunschtemperatur direkt nach dem Start einstellen. Bei kaltem Antrieb kann der Benzinmotor zum Heizen anspringen. Sitz- und Lenkradheizung wärmen dich direkt. Schalte bei beschlagenen Scheiben sofort die Lüftung ein und fahre erst los, wenn du freie Sicht hast.</p>
@@ -373,19 +497,31 @@
           <li>Fernlicht nur verwenden, wenn es niemanden blendet. Die blaue Kontrollleuchte zeigt, dass Fernlicht eingeschaltet ist.</li>
           <li>Zum Abbiegen den Blinker links oder rechts setzen und die grüne Kontrollanzeige prüfen.</li>
         </ol>
-        <h3>Weitere Lichtschalter</h3>
-        <p>Das rote Dreieck an der Mittelkonsole schaltet den Warnblinker. Die manuelle Leuchtweitenregulierung <a href="#bedienfeld">links unter dem Lenkrad</a> senkt bei schwer beladenem Heck den Lichtkegel ab.</p>
+        <h3 id="licht-warnblinker" tabindex="-1">Warnblinker und Leuchtweite</h3>
+        <p>Das rote Dreieck an der Mittelkonsole schaltet den Warnblinker. Die manuelle Leuchtweitenregulierung <a href="#bedienfeld">links unter dem Lenkrad</a> senkt bei schwer beladenem Heck den Lichtkegel ab. Nach dem Ausladen stellst du die Leuchtweite wieder passend zur Beladung ein.</p>
         <p class="tip">Bei Nebel kann es für die Lichtautomatik noch hell genug sein. Schalte bei schlechter Sicht das Abblendlicht von Hand ein.</p>
       </section>
 
       <section class="chapter" id="hybrid" tabindex="-1" data-keywords="hev vollhybrid plugin steckdose ladekabel akku batterie elektromotor benzinmotor rekuperation energiefluss ev eco sport laden">
         <h2>Hybridfunktionen</h2>
         <p class="lead">Der Niro HEV wechselt selbst zwischen Elektromotor und Benzinmotor oder nutzt beide zusammen.</p>
+        <figure class="diagram">
+          <figcaption>Energiefluss in typischen Fahrsituationen</figcaption>
+          <div class="flow">
+            <div class="flow-row"><strong>Hybridbatterie</strong><span>→</span><strong>Elektromotor treibt die Räder an</strong></div>
+            <div class="flow-row"><strong>Benzinmotor und Elektromotor</strong><span>→</span><strong>Beide treiben die Räder an</strong></div>
+            <div class="flow-row"><strong>Räder beim Verzögern</strong><span>→</span><strong>Elektromotor lädt die Batterie</strong></div>
+          </div>
+        </figure>
+        <h3>Woran du den Betrieb erkennst</h3>
         <dl>
           <div><dt>EV</dt><dd>Wenn die EV-Anzeige leuchtet, fährt das Auto gerade elektrisch. Der Benzinmotor kann sich automatisch zuschalten.</dd></div>
           <div><dt>Rekuperation</dt><dd>Beim Verzögern kann der Elektromotor Energie zurückgewinnen und in der Hybridbatterie speichern.</dd></div>
           <div><dt>Laden</dt><dd>Die Hybridbatterie wird im Fahrbetrieb geladen. Für den Vollhybrid brauchst du keinen Ladeanschluss.</dd></div>
         </dl>
+        <h3>Warum der Benzinmotor von selbst startet</h3>
+        <p>Der Wagen kann den Motor etwa beim Beschleunigen, zum Heizen oder bei niedrigem Ladestand aus dem Stand zuschalten. Das ist bei leuchtender READY-Anzeige normal. Die Grafik für den Energiefluss im Kombiinstrument zeigt, welcher Antrieb gerade arbeitet.</p>
+        <p class="tip">Früh vom Gas zu gehen gibt dem System Zeit für die Rückgewinnung. Bremse so stark, wie es die Situation verlangt.</p>
       </section>
 
       <section class="chapter" id="parken" tabindex="-1" data-keywords="parkhilfe einparken parkassistent rückfahrkamera parksensor pdc hindernis piepsen rückwärts garage rangieren">
@@ -398,34 +534,45 @@
           <li>Spiegel und Schulterblick nutzen und bei unklarer Sicht stoppen. Kameralinien und Sensoren erfassen die Umgebung nur teilweise.</li>
         </ol>
         <h3 id="parken-warntoene" tabindex="-1">Warntöne beim Rückwärtsfahren</h3>
-        <table class="distances" aria-labelledby="parken-warntoene">
-          <thead>
-            <tr><th scope="col">Abstand zum Heckstoßfänger</th><th scope="col">Warnton</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>61–120 cm</td><td>Langsames Piepsen</td></tr>
-            <tr><td>31–60 cm</td><td>Schnelleres Piepsen</td></tr>
-            <tr><td>30 cm oder weniger</td><td>Dauerton</td></tr>
-          </tbody>
-        </table>
+        <figure class="diagram">
+          <figcaption>Abstand zum Heckstoßfänger, schematisch von nah bis fern</figcaption>
+          <div class="distance-band">
+            <div><strong>Bis 30 cm</strong><span>Dauerton</span></div>
+            <div><strong>31–60 cm</strong><span>Schnelleres Piepsen</span></div>
+            <div><strong>61–120 cm</strong><span>Langsames Piepsen</span></div>
+          </div>
+        </figure>
         <p class="source">Werte für die separate Rückfahrwarnung laut <a href="https://www.manualslib.com/manual/1309158/Kia-Niro-2018.html?page=241#manual">Kia-Niro-Hybrid-Handbuch derselben Baureihe, Ausgabe 2018, S. 4-109</a>. Die genaue Kalibrierung unseres Fahrzeugs ist noch nicht bestätigt. Bei Front- und Hecksensoren können andere Schwellen gelten.</p>
         <p class="tip">Halte bei unklarem Abstand an. Die Sensoren können niedrige oder schmale Hindernisse übersehen.</p>
+        <h3>Wenn Bild oder Warnton fehlen</h3>
+        <p>Halte an und prüfe vor dem Weiterfahren, ob Kameralinse oder Sensorflächen durch Schmutz, Schnee oder Eis verdeckt sind. Rangiere nur bei freier Sicht. Kamera und Piepton können unterschiedliche Hindernisse erfassen.</p>
       </section>
 
       <section class="chapter" id="lenkrad" tabindex="-1" data-keywords="lenkradtasten lenkrad knöpfe wippe sprachsteuerung siri mute telefon hörer kreis kreispfeile mode">
         <h2>Lenkradtasten</h2>
         <p class="lead">Links bedienst du Audio und Telefon. Rechts sitzen die Tasten für Kombiinstrument und Tempomat.</p>
+        <figure class="marked-photo">
+          <div class="photo-stage">
+            <img src="./bilder/lenkrad.webp" width="1440" height="1080" alt="Lenkrad mit Audio- und Telefontasten links sowie Bordcomputer- und Tempomattasten rechts." loading="lazy">
+            <a class="photo-pin" href="#lenkrad-mode" style="--x:28%;--y:38%" aria-label="Audioquelle wechseln">1</a>
+            <a class="photo-pin" href="#lenkrad-sender" style="--x:25%;--y:49%" aria-label="Titel- und Senderwippe">2</a>
+            <a class="photo-pin" href="#lenkrad-display" style="--x:76%;--y:44%" aria-label="Multifunktionsanzeige bedienen">3</a>
+            <a class="photo-pin" href="#tempomat-setzen" style="--x:83%;--y:51%" aria-label="Tempomat einschalten und Geschwindigkeit einstellen">4</a>
+            <a class="photo-pin" href="#tempomat-pause" style="--x:82%;--y:62%" aria-label="Tempomat pausieren und wieder aufnehmen">5</a>
+          </div>
+          <figcaption>Originalfoto des Lenkrads. Wähle eine Markierung für die Erklärung.</figcaption>
+        </figure>
         <h3>Links am Lenkrad</h3>
         <dl>
           <div><dt>Sprachsteuerung</dt><dd>Mit der Sprechtaste startest du die Sprachbedienung. Je nach Verbindung erreichst du auch den Sprachassistenten am Handy.</dd></div>
-          <div><dt>Kreispfeile · MODE</dt><dd>Oben rechts im linken Tastenfeld. Wechselt zwischen verfügbaren Audioquellen wie Radio, Bluetooth und USB.</dd></div>
+          <div><dt id="lenkrad-mode" tabindex="-1">Kreispfeile · MODE</dt><dd>Oben rechts im linken Tastenfeld. Wechselt zwischen verfügbaren Audioquellen wie Radio, Bluetooth und USB.</dd></div>
           <div><dt>Lautstärkewippe</dt><dd>Hoch oder runter für lauter und leiser. Zum Stummschalten die Wippe hineindrücken.</dd></div>
-          <div><dt>Titel-/Senderwippe</dt><dd>Wechselt bei Bluetooth oder USB den Titel und im Radio den gespeicherten Sender. Wenn scheinbar nichts passiert, teste die Wippe bei laufender Bluetooth-Musik oder mit mehreren gespeicherten Sendern.</dd></div>
+          <div><dt id="lenkrad-sender" tabindex="-1">Titel-/Senderwippe</dt><dd>Wechselt bei Bluetooth oder USB den Titel und im Radio den gespeicherten Sender. Wenn scheinbar nichts passiert, teste die Wippe bei laufender Bluetooth-Musik oder mit mehreren gespeicherten Sendern.</dd></div>
           <div><dt>Telefonhörer</dt><dd>Grün nimmt den Anruf an oder öffnet die Telefonfunktion. Rot beendet einen Anruf oder lehnt ihn ab.</dd></div>
         </dl>
         <h3>Rechts am Lenkrad</h3>
         <dl>
-          <div><dt>Seiten · ▲/▼ · OK</dt><dd>Ansicht im <a href="#bordcomputer">Bordcomputer</a> wechseln, darin blättern und bestätigen.</dd></div>
+          <div><dt id="lenkrad-display" tabindex="-1">Seiten · ▲/▼ · OK</dt><dd>Ansicht im <a href="#bordcomputer">Bordcomputer</a> wechseln, darin blättern und bestätigen.</dd></div>
           <div><dt>Tempomat · RES+ · SET−</dt><dd><a href="#tempomat">Tempomat</a> einschalten, Geschwindigkeit speichern, ändern oder wieder aufnehmen.</dd></div>
           <div><dt>Abstandstaste · ○</dt><dd>Die Abstandstaste ändert den Folgeabstand. Der Kreis unten rechts pausiert die Regelung.</dd></div>
         </dl>
@@ -434,25 +581,46 @@
       <section class="chapter" id="bedienfeld" tabindex="-1" data-keywords="schalter bedienfeld knöpfe tankklappe zapfsäule leuchtweite helligkeit assistenz blind spot bsd bcw lkas lka esc off batterie 12v batt reset">
         <h2>Schalter links unter dem Lenkrad</h2>
         <p class="lead">Hier sitzen die Schalter für Beleuchtung, Fahrassistenz, Tankklappe und den 12-Volt-Reset.</p>
+        <figure class="marked-photo">
+          <div class="photo-stage">
+            <img src="./bilder/schalterfeld.webp" width="1440" height="1080" alt="Linkes Schalterfeld mit Leuchtweitenregler, Instrumentenhelligkeit, Assistenzschaltern, Batterie-Reset und Tankentriegelung." loading="lazy">
+            <a class="photo-pin" href="#bedienfeld-licht" style="--x:34%;--y:55%" aria-label="Leuchtweite und Instrumentenhelligkeit">1</a>
+            <a class="photo-pin" href="#bedienfeld-assistenz" style="--x:64%;--y:51%" aria-label="Totwinkel- und Spurhalteassistent">2</a>
+            <a class="photo-pin" href="#bedienfeld-reset" style="--x:77%;--y:51%" aria-label="12-Volt-Batterie-Reset">3</a>
+            <a class="photo-pin" href="#tanken-klappe" style="--x:39%;--y:91%" aria-label="Tankklappe entriegeln">4</a>
+          </div>
+          <figcaption>Originalfoto des Schalterfelds links unter dem Lenkrad. Wähle eine Markierung für die Erklärung.</figcaption>
+        </figure>
         <dl>
-          <div><dt>Leuchtweite</dt><dd>Den Scheinwerferwinkel an die Beladung anpassen. Bei schwer beladenem Heck den Lichtkegel absenken.</dd></div>
-          <div><dt>Tachohelligkeit</dt><dd>Die Helligkeit der Instrumente einstellen. Die Außenbeleuchtung ändert sich dadurch nicht.</dd></div>
-          <div><dt>Totwinkelassistent</dt><dd>Schaltet die Totwinkelwarnung ein oder aus. Ein Symbol im Außenspiegel warnt vor Fahrzeugen im erfassten Bereich. Beim Blinken in deren Richtung kann ein Warnton dazukommen.</dd></div>
-          <div><dt>Spurhalteassistent</dt><dd>Schaltet die Spurhaltefunktion ein oder aus. Das System kann bei erkannten Markierungen warnen und je nach Einstellung gegenlenken.</dd></div>
-          <div><dt>ESC OFF</dt><dd>Schränkt die elektronische Stabilitäts- oder Traktionsregelung ein. Im normalen Fahrbetrieb eingeschaltet lassen.</dd></div>
+          <div><dt id="bedienfeld-licht" tabindex="-1">Leuchtweite</dt><dd>Am Rädchen ganz links stellst du den Scheinwerferwinkel passend zur Beladung ein. Bei schwer beladenem Heck den Lichtkegel absenken.</dd></div>
+          <div><dt>Tachohelligkeit</dt><dd>Mit <strong>+</strong> oder <strong>−</strong> neben dem Rädchen stellst du die Instrumentenhelligkeit ein. Die Außenbeleuchtung ändert sich dadurch nicht.</dd></div>
+          <div><dt id="bedienfeld-assistenz" tabindex="-1">Totwinkelassistent</dt><dd>Die obere Taste mit zwei Autos schaltet die Totwinkelwarnung. Ein Symbol im Außenspiegel warnt vor Fahrzeugen im erfassten Bereich. Beim Blinken in deren Richtung kann ein Warnton dazukommen.</dd></div>
+          <div><dt>Spurhalteassistent</dt><dd>Die Taste mit dem Auto zwischen Fahrbahnlinien sitzt unter dem Totwinkelschalter. Bei erkannten Markierungen kann das System warnen und je nach Einstellung gegenlenken.</dd></div>
+          <div><dt>ESC OFF</dt><dd>Die Taste mit dem schleudernden Auto unten rechts schränkt die Stabilitäts- oder Traktionsregelung ein. Im normalen Fahrbetrieb eingeschaltet lassen.</dd></div>
           <div><dt>Zapfsäule</dt><dd>Entriegelt die äußere <a href="#tanken">Tankklappe</a>. Den Deckel dahinter schraubst du von Hand auf.</dd></div>
-          <div><dt>12V BATT RESET</dt><dd>Kann eine durch den Entladeschutz abgeschaltete 12-Volt-Versorgung wieder verbinden. Siehe <a href="#start-batterie">Starten bei ausgefallener 12-Volt-Versorgung</a>.</dd></div>
+          <div><dt id="bedienfeld-reset" tabindex="-1">12V BATT RESET</dt><dd>Kann eine durch den Entladeschutz abgeschaltete 12-Volt-Versorgung wieder verbinden. Siehe <a href="#start-batterie">Starten bei ausgefallener 12-Volt-Versorgung</a>.</dd></div>
         </dl>
       </section>
 
       <section class="chapter" id="tacho" tabindex="-1" data-keywords="tachoanzeige kombiinstrument cockpit armaturenbrett kmh warnlampe kontrollleuchte tankuhr ladezustand charge eco power reichweite">
         <h2>Tachoanzeige</h2>
         <p class="lead">Im Kombiinstrument siehst du Geschwindigkeit, Gang und die wichtigsten Zustandsanzeigen.</p>
+        <figure class="diagram">
+          <figcaption>Kombiinstrument aus Fahrersicht, schematisch</figcaption>
+          <div class="cluster-layout">
+            <div><strong>Hybridleistung</strong><small>CHARGE · ECO · POWER</small></div>
+            <div><strong>Multifunktionsanzeige</strong><small>Fahrtinfo und Meldungen</small></div>
+            <div><strong>Tacho</strong><small>km/h</small></div>
+          </div>
+        </figure>
+        <h3>Anzeigen beim Losfahren</h3>
         <dl>
           <div><dt>km/h</dt><dd>Aktuelle Geschwindigkeit. Je nach Anzeige auch als Zahl verfügbar.</dd></div>
           <div><dt>CHARGE / ECO / POWER</dt><dd>Die Hybrid-Leistungsanzeige zeigt, ob gerade Energie zurückgewonnen oder Antriebsleistung genutzt wird.</dd></div>
-          <div><dt>Tank und Batterie</dt><dd>Die Tankanzeige zeigt den Benzinvorrat. Der Ladezustand der Hybridbatterie hat eine eigene Anzeige.</dd></div>
+          <div><dt>Tank und Batterie</dt><dd>Die Tankanzeige zeigt den Benzinvorrat. Der Ladezustand der Hybridbatterie hat eine eigene Anzeige. Die Restreichweite ist ein Schätzwert auf Basis des bisherigen Verbrauchs.</dd></div>
         </dl>
+        <h3>Was CHARGE, ECO und POWER bedeuten</h3>
+        <p class="body-copy"><strong>CHARGE</strong> zeigt die Rückgewinnung beim Verzögern. <strong>ECO</strong> steht für den normalen, sparsamen Leistungsbereich und <strong>POWER</strong> für höheren Leistungsbedarf. Die Skala zeigt den momentanen Betrieb. Den Ladestand der Batterie liest du separat ab.</p>
         <p class="tip">Bei einer roten Warnleuchte mit unbekannter Bedeutung an einem sicheren Ort anhalten und die Meldung in der Betriebsanleitung nachschlagen.</p>
       </section>
 
@@ -464,6 +632,8 @@
           <li>Mit der Hoch-/Runter-Wippe rechts am Lenkrad durch die Ansichten blättern. Zum Bestätigen die Wippe als <strong>OK</strong> hineindrücken.</li>
           <li>Fahrtwerte nur zurücksetzen, wenn die betreffende Ansicht eine Rücksetzoption zeigt.</li>
         </ol>
+        <h3>Fahrtwerte und Meldungen</h3>
+        <p>Im Bereich für Fahrtinformationen findest du je nach gewählter Seite Strecke und Durchschnittsverbrauch. Wenn dort ausdrücklich ein Rücksetzen angeboten wird, halte <strong>OK</strong> gedrückt. Die Gesamtlaufleistung lässt sich darüber nicht ändern. Fahrzeugmeldungen, etwa eine offene Tür, können andere Inhalte vorübergehend überdecken.</p>
         <p class="tip">Die angezeigte Restreichweite ist ein Schätzwert und kann sich mit der Fahrweise ändern.</p>
       </section>
   </main>
@@ -640,13 +810,29 @@
         });
       }
 
+      async function cacheGuideImages(cache, page) {
+        const folder = new URL('./bilder/', guideUrl).href;
+        const urls = new Set(
+          Array.from(page.querySelectorAll('img[src]'), img => new URL(img.getAttribute('src'), guideUrl).href)
+            .filter(url => url.startsWith(folder))
+        );
+        const missing = await Promise.all(
+          Array.from(urls, async url => await cache.match(url) ? null : url)
+        );
+        const downloads = missing.filter(Boolean);
+        if (downloads.length) await cache.addAll(downloads);
+      }
+
       async function enableOfflineWeb() {
         if (!('serviceWorker' in navigator) || !('caches' in window)) return;
         const cache = await caches.open(cacheName);
         if (!await cache.match(guideUrl)) {
           await cache.put(guideUrl, htmlResponse(currentMarkup));
         }
-        await navigator.serviceWorker.register('./service-worker.js');
+        await Promise.all([
+          navigator.serviceWorker.register('./service-worker.js'),
+          cacheGuideImages(cache, document)
+        ]);
       }
 
       async function findRelease() {
@@ -663,7 +849,7 @@
             throw new Error('Erwartete Update-Datei fehlt');
           }
           const markup = release.documentElement.outerHTML;
-          return markup !== currentMarkup ? markup : null;
+          return markup !== currentMarkup ? release : null;
         } finally {
           clearTimeout(timeout);
         }
@@ -702,7 +888,8 @@
         try {
           if (navigator.serviceWorker?.controller) {
             const cache = await caches.open(cacheName);
-            await cache.put(guideUrl, htmlResponse(newRelease));
+            await cacheGuideImages(cache, newRelease);
+            await cache.put(guideUrl, htmlResponse(newRelease.documentElement.outerHTML));
           }
           location.reload();
         } catch {
