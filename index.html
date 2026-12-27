@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163b34">
+  <meta name="description" content="Die durchsuchbare Offline-Schnellanleitung für unseren Kia Niro Vollhybrid von 2019.">
+  <title>Kia Niro · Schnellanleitung</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --surface: #fffefa;
+      --ink: #162d28;
+      --muted: #4b625a;
+      --line: #d7dfd4;
+      --green: #163b34;
+      --lime: #e2f390;
+      --soft: #edf2e8;
+      --radius: 1.15rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #33766a; outline-offset: 4px; }
+    .hero :focus-visible { outline-color: var(--lime); }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .hero { background: var(--green); color: var(--surface); padding: 1.35rem 0 2.35rem; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #638077;
+    }
+    .vehicle { font-size: .9rem; font-weight: 650; color: #e0ebe0; }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--ink);
+      background: var(--lime);
+      padding: .55rem .9rem;
+      border-radius: .55rem;
+      font-size: .92rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .download:hover { background: #f0ffb3; }
+    .download span { font-size: 1.2em; }
+
+    .hero-copy { margin: clamp(1.7rem, 5vw, 3.2rem) 0 1.7rem; }
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+      overflow-wrap: anywhere;
+    }
+    .hero-copy p { margin-top: .75rem; color: #e0ebe0; }
+    .search { max-width: 46rem; }
+    .search label { display: block; font-size: .93rem; font-weight: 750; margin-bottom: .35rem; }
+    .search-row { display: flex; gap: .55rem; }
+    .search input {
+      min-width: 0;
+      flex: 1;
+      min-height: 3.2rem;
+      padding: .7rem .85rem;
+      border: 1px solid transparent;
+      border-radius: .6rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .search button {
+      color: var(--surface);
+      background: transparent;
+      border: 1px solid #8da49a;
+      border-radius: .6rem;
+      padding: .65rem .8rem;
+      font-weight: 650;
+    }
+    .search button:hover { background: #295248; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15.5rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+      padding-block: 1.8rem 3rem;
+    }
+    .chapter-nav { position: sticky; top: 1.1rem; max-height: calc(100dvh - 2.2rem); overflow: auto; }
+    .chapter-nav h2 { font-size: 1rem; padding: 0 .65rem .45rem; }
+    .chapter-nav ul { margin: 0; padding: 0; list-style: none; }
+    .chapter-nav a {
+      display: block;
+      padding: .55rem .65rem;
+      border-radius: .5rem;
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .chapter-nav a:hover, .chapter-nav a[aria-current="location"] {
+      background: var(--soft);
+      color: var(--ink);
+    }
+    .chapters { grid-column: 2; min-width: 0; }
+    .drive-note, .search-status, .no-results { color: var(--muted); }
+    .drive-note { font-size: .93rem; margin-bottom: 1rem; }
+    .search-status:not(:empty) { margin-bottom: .8rem; font-weight: 650; }
+    .no-results { padding: .8rem 0 2rem; }
+    .chapter {
+      padding: clamp(1.1rem, 4vw, 1.85rem);
+      margin-bottom: .85rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .chapter:target { border-color: #33766a; }
+    .chapter h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.15; letter-spacing: -.035em; }
+    .lead { color: var(--muted); margin: .45rem 0 .9rem; }
+    .chapter ol { margin: 0; padding-left: 1.4rem; }
+    .chapter li + li { margin-top: .35rem; }
+    .chapter li::marker { color: var(--green); font-weight: 750; }
+    .tip { margin-top: .95rem; padding: .7rem .85rem; border-radius: .6rem; background: var(--soft); }
+    .chapter figure { margin: 1rem 0 0; }
+    .chapter img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+    .chapter figcaption { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+    .chapter dl { margin: 0; }
+    .chapter dl div { display: grid; grid-template-columns: minmax(6.5rem, 24%) 1fr; gap: .7rem; padding: .55rem 0; }
+    .chapter dl div + div { border-top: 1px solid var(--line); }
+    dt { font-weight: 750; overflow-wrap: anywhere; }
+    dd { margin: 0; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.15rem 1.8rem; font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1rem; }
+
+    @media (max-width: 47rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-top: 1.15rem; }
+      .chapters { grid-column: 1; }
+      .chapter-nav { position: static; max-height: none; overflow: visible; }
+      .chapter-nav h2 { padding-inline: 0; }
+      .chapter-nav ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+      .chapter-nav a { background: var(--surface); border: 1px solid var(--line); padding: .55rem .7rem; }
+    }
+    @media print {
+      .download, .search, .chapter-nav, footer a { display: none; }
+      .wrap { width: 100%; }
+      .hero { background: white; color: black; padding: 0; }
+      .hero p, .vehicle { color: black; }
+      .hero-copy { margin: 1rem 0; }
+      .layout { display: block; padding-block: 1rem; }
+      .chapter { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="oben">
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="vehicle">Kia Niro · 2019 · Vollhybrid (HEV) · AGF00020</p>
+        <a class="download" href="./index.html" download="Kia-Niro-Schnellanleitung.html">
+          <span aria-hidden="true">↓</span> Für offline speichern
+        </a>
+      </div>
+      <div class="hero-copy">
+        <h1>Schnellanleitung</h1>
+        <p>Alles Wichtige, wenn du dir unseren Kia Niro ausleihst.</p>
+      </div>
+      <form class="search" role="search" hidden>
+        <label for="suche">Was möchtest du nachschlagen?</label>
+        <div class="search-row">
+          <input id="suche" type="search" autocomplete="off" placeholder="z. B. Tanken, beschlagene Scheibe …" aria-controls="kapitel">
+          <button type="button" class="reset" hidden>Zurücksetzen</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav class="chapter-nav" aria-labelledby="kapitel-titel">
+      <h2 id="kapitel-titel">Kapitel</h2>
+      <ul>
+        <li><a href="#start">Starten &amp; abstellen</a></li>
+        <li><a href="#tanken">Tanken</a></li>
+        <li><a href="#tempomat">Tempomat</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#klima">Klimaanlage</a></li>
+        <li><a href="#licht">Licht</a></li>
+        <li><a href="#hybrid">Hybridfunktionen</a></li>
+        <li><a href="#parken">Parkhilfen</a></li>
+        <li><a href="#tacho">Tachoanzeige</a></li>
+        <li><a href="#bordcomputer">Multifunktionsanzeige</a></li>
+      </ul>
+    </nav>
+
+    <main class="chapters" id="kapitel">
+      <p class="drive-note">Bitte im Stand nachschlagen. Tasten und Anzeigen können je nach Ausstattung abweichen. Maßgeblich ist die Kia-Betriebsanleitung.</p>
+      <p class="search-status" role="status"></p>
+      <p class="no-results" hidden>Kein passendes Kapitel. Probiere einen kürzeren Begriff, etwa „Licht“ oder „Klima“.</p>
+
+      <section class="chapter" id="start" tabindex="-1" data-keywords="startknopf zündung schlüssel motor anmachen ausschalten losfahren automatik wählhebel handbremse">
+        <h2>Starten &amp; abstellen</h2>
+        <p class="lead">An der Anzeige READY erkennst du, dass der Kia fahrbereit ist.</p>
+        <ol>
+          <li>Zum Starten in <strong>P</strong> bleiben, die Bremse treten und die Starttaste drücken bzw. den Zündschlüssel in Startstellung drehen.</li>
+          <li>Warte auf <strong>READY</strong>. Halte die Bremse gedrückt, während du <strong>D</strong> für vorwärts oder <strong>R</strong> für rückwärts einlegst.</li>
+          <li>Zum Abstellen vollständig anhalten, <strong>P</strong> einlegen, die Feststellbremse betätigen und die Zündung ausschalten.</li>
+        </ol>
+        <p class="tip">Der Benzinmotor kann beim Start aus bleiben. Solange READY leuchtet, kann das Auto trotzdem anfahren.</p>
+      </section>
+
+      <section class="chapter" id="tanken" tabindex="-1" data-keywords="benzin super e5 e10 oktan kraftstoff tankklappe tankdeckel tankstelle zapfsäule sprit nachfüllen">
+        <h2>Tanken</h2>
+        <p class="lead">Der Vollhybrid tankt Benzin. Die passende Sorte steht an der Tankklappe oder in der Betriebsanleitung.</p>
+        <ol>
+          <li>Auto abstellen, Feststellbremse betätigen und das Hybridsystem ganz ausschalten. <strong>READY</strong> muss aus sein.</li>
+          <li>Tankklappe öffnen, Tankdeckel abschrauben und den freigegebenen Kraftstoff wählen.</li>
+          <li>Beim ersten automatischen Stopp der Zapfpistole aufhören. Deckel wieder festschrauben und die Tankklappe schließen.</li>
+        </ol>
+        <p class="tip">Wenn sich die Tankklappe nicht direkt öffnen lässt, schau im Fahrerfußraum nach einem Entriegelungshebel mit Zapfsäulensymbol.</p>
+      </section>
+
+      <section class="chapter" id="tempomat" tabindex="-1" data-keywords="cruise control geschwindigkeitsregelanlage geschwindigkeit halten abstandstempomat acc scc limiter set res cancel lenkrad">
+        <h2>Tempomat</h2>
+        <p class="lead">Die Bedienung sitzt typischerweise am Lenkrad. Nutze sie nur bei geeigneten Straßen- und Verkehrsverhältnissen.</p>
+        <ol>
+          <li>Mit <strong>CRUISE</strong> oder der entsprechenden Taste den Tempomat einschalten.</li>
+          <li>Bei gewünschter Geschwindigkeit <strong>SET</strong> betätigen. Ist die Geschwindigkeit gespeichert, wird sie im Kombiinstrument angezeigt.</li>
+          <li>Bremsen oder <strong>CANCEL</strong> unterbricht die Regelung. <strong>RES</strong> kann die gespeicherte Geschwindigkeit wieder aufnehmen. Prüfe vorher, ob sie zur aktuellen Situation passt.</li>
+        </ol>
+        <p class="tip">Bei Ausstattung mit Abstandsregelung lässt sich zusätzlich der Folgeabstand wählen. Abstand und Verkehr weiter selbst überwachen.</p>
+      </section>
+
+      <section class="chapter" id="navigation" tabindex="-1" data-keywords="navi maps android auto apple carplay handy smartphone adresse route karte infotainment usb bluetooth">
+        <h2>Navigation</h2>
+        <p class="lead">Gib das Ziel vor der Abfahrt ein.</p>
+        <ol>
+          <li>Beim eingebauten Navi die Navigation am Bildschirm öffnen, Adresse oder Ziel suchen und die Route starten.</li>
+          <li>Falls <strong>Apple CarPlay</strong> oder <strong>Android Auto</strong> verfügbar ist, das Handy am Daten-USB-Anschluss verbinden, die Freigabe bestätigen und die Karten-App am Bildschirm öffnen.</li>
+        </ol>
+        <p class="tip">Wenn das Handy nur lädt, prüfe, ob du den Datenanschluss und ein datenfähiges USB-Kabel verwendest.</p>
+      </section>
+
+      <section class="chapter" id="klima" tabindex="-1" data-keywords="klimaanlage klimatisierung lüftung heizung gebläse kühlen beschlagen beschlag entfrosten defrost frontscheibe heckscheibenheizung umluft ac auto">
+        <h2>Klimaanlage</h2>
+        <p class="lead">Bei Klimaautomatik Temperatur einstellen und <strong>AUTO</strong> wählen. Sonst Gebläse, Temperatur und Luftverteilung von Hand regeln.</p>
+        <ol>
+          <li>Zum Kühlen <strong>A/C</strong> einschalten und die gewünschte Temperatur einstellen.</li>
+          <li>Bei beschlagener Frontscheibe die Frontscheiben-Taste bzw. den Luftstrom zur Frontscheibe wählen. Umluft ausschalten und bei Bedarf das Gebläse höher stellen.</li>
+          <li>Für die Heckscheibe die separate Heckscheibenheizung einschalten.</li>
+        </ol>
+        <p class="tip">Fahre erst los, wenn alle Scheiben freie Sicht bieten.</p>
+      </section>
+
+      <section class="chapter" id="licht" tabindex="-1" data-keywords="beleuchtung scheinwerfer abblendlicht fernlicht lichthupe standlicht tagfahrlicht nebel nebelschlussleuchte blinker lichtautomatik auto">
+        <h2>Licht</h2>
+        <p class="lead">Den Lichtring am Blinkerhebel auf die passende Stellung drehen.</p>
+        <ol>
+          <li>Bei Dunkelheit oder schlechter Sicht <strong>Abblendlicht</strong> einschalten. Bei <strong>AUTO</strong> prüfen, ob es tatsächlich eingeschaltet ist.</li>
+          <li>Fernlicht nur verwenden, wenn es niemanden blendet. Die blaue Kontrollleuchte zeigt, dass Fernlicht eingeschaltet ist.</li>
+          <li>Zum Abbiegen den Blinker links oder rechts setzen und die grüne Kontrollanzeige prüfen.</li>
+        </ol>
+        <p class="tip">Bei Nebel kann es für die Lichtautomatik noch hell genug sein. Schalte bei schlechter Sicht das Abblendlicht von Hand ein.</p>
+      </section>
+
+      <section class="chapter" id="hybrid" tabindex="-1" data-keywords="hev vollhybrid plugin steckdose ladekabel akku batterie elektromotor benzinmotor rekuperation energiefluss ev eco sport laden">
+        <h2>Hybridfunktionen</h2>
+        <p class="lead">Der Niro HEV wechselt selbst zwischen Elektromotor und Benzinmotor oder nutzt beide zusammen.</p>
+        <dl>
+          <div><dt>EV</dt><dd>Wenn die EV-Anzeige leuchtet, fährt das Auto gerade elektrisch. Der Benzinmotor kann sich automatisch zuschalten.</dd></div>
+          <div><dt>Rekuperation</dt><dd>Beim Verzögern kann der Elektromotor Energie zurückgewinnen und in der Hybridbatterie speichern.</dd></div>
+          <div><dt>Laden</dt><dd>Die Hybridbatterie wird im Fahrbetrieb geladen. Für den Vollhybrid brauchst du keinen Ladeanschluss.</dd></div>
+        </dl>
+      </section>
+
+      <section class="chapter" id="parken" tabindex="-1" data-keywords="parkhilfe einparken parkassistent rückfahrkamera parksensor pdc hindernis piepsen rückwärts garage rangieren">
+        <h2>Parkhilfen</h2>
+        <p class="lead">Kamera und Abstandssensoren helfen beim Rangieren, sofern sie im Fahrzeug vorhanden sind.</p>
+        <ol>
+          <li>Fuß auf der Bremse lassen, <strong>R</strong> einlegen und prüfen, ob das Kamerabild erscheint.</li>
+          <li>Langsam rangieren. Kürzere Piepsintervalle deuten bei aktiven Sensoren auf einen geringeren Abstand hin.</li>
+          <li>Spiegel und Schulterblick nutzen und bei unklarer Sicht stoppen. Kameralinien und Sensoren erfassen die Umgebung nur teilweise.</li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="tacho" tabindex="-1" data-keywords="tachoanzeige kombiinstrument cockpit armaturenbrett kmh warnlampe kontrollleuchte tankuhr ladezustand charge eco power reichweite">
+        <h2>Tachoanzeige</h2>
+        <p class="lead">Im Kombiinstrument siehst du Geschwindigkeit, Gang und die wichtigsten Zustandsanzeigen.</p>
+        <dl>
+          <div><dt>km/h</dt><dd>Aktuelle Geschwindigkeit. Je nach Anzeige auch als Zahl verfügbar.</dd></div>
+          <div><dt>CHARGE / ECO / POWER</dt><dd>Die Hybrid-Leistungsanzeige zeigt, ob gerade Energie zurückgewonnen oder Antriebsleistung genutzt wird.</dd></div>
+          <div><dt>Tank und Batterie</dt><dd>Die Tankanzeige zeigt den Benzinvorrat. Der Ladezustand der Hybridbatterie hat eine eigene Anzeige.</dd></div>
+        </dl>
+        <p class="tip">Bei einer roten Warnleuchte mit unbekannter Bedeutung an einem sicheren Ort anhalten und die Meldung in der Betriebsanleitung nachschlagen.</p>
+      </section>
+
+      <section class="chapter" id="bordcomputer" tabindex="-1" data-keywords="mfa multifunktionsdisplay tacho bordcomputer kombiinstrument display menü lenkrad ok trip fahrtinfo tageskilometer durchschnittsverbrauch restreichweite">
+        <h2>Multifunktionsanzeige</h2>
+        <p class="lead">Das Display im Kombiinstrument zeigt je nach Ausstattung Fahrtinfos, Verbrauch, Restreichweite oder Fahrzeugmeldungen.</p>
+        <ol>
+          <li>Über die Menü- oder Seitentaste am Lenkrad zwischen den Anzeigebereichen wechseln.</li>
+          <li>Mit der Wippe oder den Pfeiltasten durch die Ansichten blättern und eine Auswahl bei Bedarf mit <strong>OK</strong> bestätigen.</li>
+          <li>Fahrtwerte nur zurücksetzen, wenn die betreffende Ansicht eine Rücksetzoption zeigt.</li>
+        </ol>
+        <p class="tip">Die angezeigte Restreichweite ist ein Schätzwert und kann sich mit der Fahrweise ändern.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>Kia Niro · Schnellanleitung für Ausleihende</p>
+      <a href="#oben">Nach oben ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const searchForm = document.querySelector('.search');
+    const searchInput = document.querySelector('#suche');
+    const resetButton = document.querySelector('.reset');
+    const status = document.querySelector('.search-status');
+    const noResults = document.querySelector('.no-results');
+    const chapterNav = document.querySelector('.chapter-nav');
+    const chapterLinks = new Map(
+      Array.from(chapterNav.querySelectorAll('a'), link => [link.hash.slice(1), link])
+    );
+
+    function normalize(text) {
+      return text.toLowerCase()
+        .replace(/ä|ae/g, 'a')
+        .replace(/ö|oe/g, 'o')
+        .replace(/ü|ue/g, 'u')
+        .replace(/ß/g, 'ss')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    const chapters = Array.from(document.querySelectorAll('.chapter'), section => ({
+      section,
+      link: chapterLinks.get(section.id),
+      text: normalize(section.textContent + ' ' + section.dataset.keywords)
+    }));
+
+    function filterChapters() {
+      const terms = normalize(searchInput.value).match(/[a-z0-9]+/g) || [];
+      let count = 0;
+      for (const { section, link, text } of chapters) {
+        const matches = terms.every(term => text.includes(term));
+        section.hidden = !matches;
+        link.parentElement.hidden = !matches;
+        if (matches) count += 1;
+      }
+      chapterNav.hidden = count === 0;
+      noResults.hidden = count !== 0;
+      resetButton.hidden = searchInput.value.length === 0;
+      status.textContent = terms.length === 0 ? '' : (
+        count === 1 ? '1 Kapitel gefunden' : count + ' Kapitel gefunden'
+      );
+    }
+
+    function syncCurrentChapter() {
+      for (const { section, link } of chapters) {
+        if (location.hash === '#' + section.id) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    searchInput.addEventListener('input', filterChapters);
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const firstMatch = chapters.find(({ section }) => !section.hidden);
+      if (firstMatch) {
+        location.hash = firstMatch.section.id;
+        firstMatch.section.focus();
+      }
+    });
+    resetButton.addEventListener('click', () => {
+      searchInput.value = '';
+      filterChapters();
+      searchInput.focus();
+    });
+    window.addEventListener('hashchange', syncCurrentChapter);
+    window.addEventListener('pageshow', filterChapters);
+    if (location.protocol === 'file:') {
+      document.querySelector('.download').hidden = true;
+    }
+    filterChapters();
+    syncCurrentChapter();
+    searchForm.hidden = false;
+  </script>
+</body>
+</html>
