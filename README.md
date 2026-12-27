@@ -4,6 +4,8 @@ Die Anleitung richtet sich an alle, die sich unseren Kia Niro Vollhybrid (HEV) v
 
 Zum Mitnehmen auf der Seite **Für offline speichern** wählen. Die heruntergeladene HTML-Datei im Browser öffnen. Kapitel und Stichwortsuche funktionieren auch ohne Internet.
 
+Das Inhaltsverzeichnis führt zu einzelnen Kapitelansichten. Die Links mit Kapitelkennung funktionieren auch in der heruntergeladenen Datei.
+
 Die Anleitung sucht beim Öffnen und bei der Rückkehr zur App nach einer neuen Fassung. Über **Einstellungen → Nach Updates suchen** lässt sich auch manuell prüfen. Die Website übernimmt neue Fassungen nach Bestätigung. In einer gespeicherten HTML-Kopie lädt der Dialog die neue Datei herunter, die anschließend im Browser geöffnet werden kann.
 
 ## Inhalte pflegen
