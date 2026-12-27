@@ -245,15 +245,39 @@
       background: var(--soft);
     }
     .diagram figcaption { margin-top: 0; }
-    .flow { display: grid; gap: .55rem; }
-    .flow-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      gap: .4rem;
+    .energy-selector { display: grid; gap: .35rem; }
+    .energy-selector label { font-weight: 720; }
+    .energy-selector select {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: .45rem .6rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      font: inherit;
     }
-    .flow-row strong { text-align: center; padding: .5rem .3rem; background: #fff; border: 1px solid var(--line); }
-    .flow-row span { color: var(--blue); font: 800 1rem var(--mono); }
+    .energy-screen {
+      padding: clamp(.55rem, 3vw, 1rem);
+      color: #fff;
+      background: #101f30;
+      border: 1px solid #335571;
+      border-radius: var(--radius);
+    }
+    .energy-screen-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; }
+    .energy-screen-header strong { font-size: .95rem; }
+    .energy-ev {
+      align-self: center;
+      padding: .18rem .35rem;
+      color: #a7f1be;
+      border: 1px solid #79cc9a;
+      border-radius: .2rem;
+      font: 750 .8rem/1 var(--mono);
+    }
+    .energy-map { display: block; width: 100%; max-width: 39rem; height: auto; margin: .15rem auto .3rem; }
+    .energy-status { padding: .55rem .65rem; background: #182f43; border-radius: .3rem; }
+    .energy-status strong { color: var(--cyan); }
+    .energy-status p { color: #e4eef6; font-size: .91rem; line-height: 1.45; }
     .cluster-layout, .distance-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
     .cluster-layout div {
       display: grid;
@@ -350,10 +374,6 @@
       .chapter dl > div, .chapter .controls-list > div { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
       .cluster-layout, .distance-band { grid-template-columns: minmax(0, 1fr); }
       .cluster-layout div { min-height: 3.55rem; }
-    }
-    @media (max-width: 29rem) {
-      .flow-row { grid-template-columns: minmax(0, 1fr); text-align: center; }
-      .flow-row span { transform: rotate(90deg); }
     }
     @media print {
       .settings-button, .search, .chapter-nav, .photo-pin, dialog { display: none; }
@@ -857,14 +877,39 @@
       <section class="chapter" id="hybrid" tabindex="-1" data-keywords="hev vollhybrid plugin steckdose ladekabel akku batterie elektromotor benzinmotor rekuperation energiefluss ev eco sport laden">
         <h2>Hybridfunktionen</h2>
         <p class="lead">Der Niro HEV wechselt selbst zwischen Elektromotor und Benzinmotor oder nutzt beide zusammen.</p>
+        <h3 id="hybrid-energiefluss" tabindex="-1">Energiefluss im Cockpit</h3>
+        <p>Mit der <a href="#lenkrad-display">Seitentaste und Wippe</a> im Kombiinstrument zur Ansicht <strong>Energiefluss</strong> wechseln. Die Ansicht zeigt den aktuellen Betriebszustand. Hier kannst du die elf im Handbuch beschriebenen Beispiele durchgehen.</p>
         <figure class="diagram">
-          <figcaption>Energiefluss in typischen Fahrsituationen</figcaption>
-          <div class="flow">
-            <div class="flow-row"><strong>Hybridbatterie</strong><span>→</span><strong>Elektromotor treibt die Räder an</strong></div>
-            <div class="flow-row"><strong>Benzinmotor und Elektromotor</strong><span>→</span><strong>Beide treiben die Räder an</strong></div>
-            <div class="flow-row"><strong>Räder beim Verzögern</strong><span>→</span><strong>Elektromotor lädt die Batterie</strong></div>
+          <figcaption>Schematische Nachbildung. Die Pfeile zeigen, in welche Richtung Energie fließt.</figcaption>
+          <div class="energy-selector">
+            <label for="energie-modus">Betriebszustand auswählen</label>
+            <select id="energie-modus">
+              <option value="electric">Elektrisch fahren</option>
+              <option value="assist">Motoren treiben gemeinsam an</option>
+              <option value="engine">Nur der Benzinmotor treibt an</option>
+              <option value="reserve">Fahren und Akku laden</option>
+              <option value="motor-drive">Benzinmotor liefert Strom</option>
+              <option value="regen">Rekuperation</option>
+              <option value="engine-brake">Motorbremse</option>
+              <option value="regen-charge">Rekuperation und Motor laden</option>
+              <option value="regen-brake">Motorbremse und Rekuperation</option>
+              <option value="idle-charge">Akku im Stand laden</option>
+              <option value="stop">Stillstand ohne Energiefluss</option>
+            </select>
+          </div>
+          <div class="energy-screen">
+            <div class="energy-screen-header">
+              <strong>Energiefluss</strong>
+              <span class="energy-ev" aria-label="EV-Anzeige aktiv" hidden>EV</span>
+            </div>
+            <canvas class="energy-map" width="680" height="252" aria-hidden="true"></canvas>
+            <div class="energy-status" role="status" aria-atomic="true">
+              <strong class="energy-path">Akku → Räder</strong>
+              <p class="energy-description">Der Elektromotor treibt die Räder mit Energie aus der Hybridbatterie an.</p>
+            </div>
           </div>
         </figure>
+        <p class="source">Grundlage ist das <a href="https://www.manualslib.com/manual/1309158/Kia-Niro-2018.html?page=202#manual">Kia-Niro-Hybrid-Handbuch derselben Baureihe, S. 4-70 bis 4-71</a>. Die Grafik vereinfacht die Darstellung im Fahrzeug.</p>
         <h3>Woran du den Betrieb erkennst</h3>
         <dl>
           <div><dt>EV</dt><dd>Wenn die EV-Anzeige leuchtet, fährt das Auto gerade elektrisch. Der Benzinmotor kann sich automatisch zuschalten.</dd></div>
@@ -1319,12 +1364,108 @@
       if (event.persisted) renderPage();
     });
     document.addEventListener('DOMContentLoaded', () => {
+      initializeEnergyDisplay();
       renderPage();
       searchForm.hidden = false;
       // A shared link can open a subsection after its chapter becomes visible.
       const target = document.getElementById(location.hash.slice(1));
       if (target?.closest('.chapter') && !target.matches('.chapter')) target.scrollIntoView();
     });
+
+    function initializeEnergyDisplay() {
+      const selector = document.querySelector('#energie-modus');
+      const screen = document.querySelector('.energy-screen');
+      const context = screen.querySelector('canvas').getContext('2d');
+      const pathLabel = screen.querySelector('.energy-path');
+      const description = screen.querySelector('.energy-description');
+      const ev = screen.querySelector('.energy-ev');
+      const states = {
+        electric: [['akku:raeder'], 'Akku → Räder', 'Der Elektromotor treibt die Räder mit Energie aus der Hybridbatterie an.'],
+        assist: [['motor:raeder', 'akku:raeder'], 'Motor und Akku → Räder', 'Benzinmotor und Elektromotor liefern zusammen Antriebsleistung.'],
+        engine: [['motor:raeder'], 'Motor → Räder', 'Der Benzinmotor treibt die Räder an.'],
+        reserve: [['motor:raeder', 'motor:akku'], 'Motor → Räder und Akku', 'Der Benzinmotor treibt den Wagen an und lädt zugleich die Hybridbatterie.'],
+        'motor-drive': [['motor:akku', 'akku:raeder'], 'Motor → Akku → Räder', 'Der Motor liefert elektrische Energie. Der Elektromotor treibt die Räder an. Die Anzeige zeichnet den Energiepfad über den Akku.'],
+        regen: [['raeder:akku'], 'Räder → Akku', 'Beim Verzögern arbeitet der Elektromotor als Generator und lädt die Hybridbatterie.'],
+        'engine-brake': [['raeder:motor'], 'Räder → Motor', 'Die Bremswirkung des Benzinmotors trägt zur Verzögerung bei.'],
+        'regen-charge': [['motor:akku', 'raeder:akku'], 'Motor und Räder → Akku', 'Der Benzinmotor und die Rückgewinnung beim Verzögern liefern Energie zum Laden.'],
+        'regen-brake': [['raeder:motor', 'raeder:akku'], 'Räder → Motor und Akku', 'Motorbremse und Rekuperation verzögern den Wagen. Die Rekuperation lädt den Akku.'],
+        'idle-charge': [['motor:akku'], 'Motor → Akku', 'Der Wagen steht. Der Benzinmotor läuft und lädt die Hybridbatterie.'],
+        stop: [[], 'Kein Energiefluss', 'Der Wagen steht, ohne dass gerade Energie zwischen Motor, Rädern und Akku fließt.']
+      };
+      const nodes = {
+        motor: { x: 141, y: 120, label: 'Motor' },
+        raeder: { x: 340, y: 207, label: 'Räder' },
+        akku: { x: 539, y: 120, label: 'Akku' }
+      };
+      const car = new Path2D('M75 186 L62 174 L64 145 Q68 130 102 121 L153 110 L217 62 Q233 50 263 49 H407 Q435 51 459 67 L516 104 L569 110 Q610 116 619 142 L622 169 L607 184 H581 Q569 156 534 156 Q503 156 488 186 H192 Q179 156 146 156 Q114 156 102 186 Z');
+
+      function drawArrow(from, to) {
+        const angle = Math.atan2(to.y - from.y, to.x - from.x);
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+        const horizontal = Math.abs(dy) < .1;
+        const offset = horizontal ? 78 : 74;
+        const startX = from.x + dx * offset;
+        const startY = from.y + dy * offset;
+        const endX = to.x - dx * offset;
+        const endY = to.y - dy * offset;
+        context.beginPath();
+        context.moveTo(startX, startY);
+        context.lineTo(endX, endY);
+        context.lineTo(endX - dx * 14 + dy * 8, endY - dy * 14 - dx * 8);
+        context.moveTo(endX, endY);
+        context.lineTo(endX - dx * 14 - dy * 8, endY - dy * 14 + dx * 8);
+        context.strokeStyle = '#80dfff';
+        context.lineWidth = 5;
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.stroke();
+      }
+
+      function showEnergyState() {
+        const [routes, label, explanation] = states[selector.value];
+        pathLabel.textContent = label;
+        description.textContent = explanation;
+        ev.hidden = selector.value !== 'electric';
+        if (!context) return;
+
+        context.clearRect(0, 0, 680, 252);
+        context.fillStyle = '#152c41';
+        context.strokeStyle = '#49687e';
+        context.lineWidth = 3;
+        context.fill(car);
+        context.stroke(car);
+        for (const x of [147, 535]) {
+          context.beginPath();
+          context.arc(x, 192, 26, 0, Math.PI * 2);
+          context.stroke();
+        }
+
+        const active = new Set();
+        for (const route of routes) {
+          const [from, to] = route.split(':');
+          active.add(from);
+          active.add(to);
+          drawArrow(nodes[from], nodes[to]);
+        }
+        for (const [id, { x, y, label }] of Object.entries(nodes)) {
+          const enabled = active.has(id);
+          context.fillStyle = enabled ? '#204960' : '#192d3e';
+          context.fillRect(x - 63, y - 25, 126, 50);
+          context.strokeStyle = enabled ? '#80dfff' : '#49687e';
+          context.lineWidth = 2;
+          context.strokeRect(x - 63, y - 25, 126, 50);
+          context.fillStyle = enabled ? '#eff9ff' : '#afc1ce';
+          context.font = '650 28px system-ui, sans-serif';
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          context.fillText(label, x, y + 1);
+        }
+      }
+
+      selector.addEventListener('change', showEnergyState);
+      showEnergyState();
+    }
 
     function initializeUpdates() {
       if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
