@@ -1,6 +1,6 @@
 # Kia Niro · Schnellanleitung
 
-Die Anleitung richtet sich an alle, die sich unseren Kia Niro Vollhybrid (HEV) von 2019 mit der Fahrzeugkennung AGF00020 ausleihen. Die Seite liegt unter [physilas.github.io/KiaNiro](https://physilas.github.io/KiaNiro/).
+Die Anleitung richtet sich an alle, die sich unseren Kia Niro Vollhybrid (HEV) von 2019 mit der Fahrzeugkennung AGF00020 ausleihen. Sobald GitHub Pages aktiviert ist, ist sie unter [physilas.github.io/KiaNiro](https://physilas.github.io/KiaNiro/) erreichbar.
 
 Zum Mitnehmen auf der Seite **Für offline speichern** wählen. Die heruntergeladene HTML-Datei im Browser öffnen. Kapitel und Stichwortsuche funktionieren auch ohne Internet.
 
