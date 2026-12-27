@@ -2,18 +2,18 @@
 
 Die Anleitung richtet sich an alle, die sich unseren Kia Niro Vollhybrid (HEV) von 2019 mit der Fahrzeugkennung AGF00020 ausleihen. Sie ist unter [physilas.github.io/KiaNiro](https://physilas.github.io/KiaNiro/) erreichbar.
 
-Zum Mitnehmen auf der Seite **Für offline speichern** wählen. Die heruntergeladene HTML-Datei im Browser öffnen. Kapitel und Stichwortsuche funktionieren auch ohne Internet.
+## Als App verwenden
 
-Das Inhaltsverzeichnis führt zu einzelnen Kapitelansichten. Die Links mit Kapitelkennung funktionieren auch in der heruntergeladenen Datei.
+Auf dem iPhone die Seite in Safari öffnen und im Teilen-Menü **Zum Home-Bildschirm** wählen. Unter Android in Chrome das Browsermenü öffnen und **App installieren** oder **Zum Startbildschirm hinzufügen** wählen. Die App nach dem Hinzufügen einmal mit Internetverbindung starten. Danach stehen Kapitel und Stichwortsuche offline bereit.
 
-Die Anleitung sucht beim Öffnen und bei der Rückkehr zur App nach einer neuen Fassung. Über **Einstellungen → Nach Updates suchen** lässt sich auch manuell prüfen. Die Website übernimmt neue Fassungen nach Bestätigung. In einer gespeicherten HTML-Kopie lädt der Dialog die neue Datei herunter, die anschließend im Browser geöffnet werden kann.
+Die Anleitung sucht beim Öffnen und bei der Rückkehr zur App nach einer neuen Fassung. Über **Einstellungen → Nach Updates suchen** lässt sich auch manuell prüfen. Die App übernimmt neue Fassungen nach Bestätigung.
 
 ## Inhalte pflegen
 
-Texte, Suche und Design liegen gemeinsam in [`index.html`](index.html). Zum lokalen Prüfen die Datei im Browser öffnen. Suchbegriffe, die im Kapiteltext fehlen, können im Attribut `data-keywords` ergänzt werden.
+Das Inhaltsverzeichnis führt zu einzelnen Kapitelansichten. Texte, Suche und Design liegen gemeinsam in [`index.html`](index.html). Zum lokalen Prüfen einen kleinen HTTP-Server starten, etwa mit `python3 -m http.server 8000`, und die Seite über `localhost:8000` öffnen. Zusätzliche Suchbegriffe können im Attribut `data-keywords` ergänzt werden.
 
-Für Updates wird die ausgelieferte HTML-Datei verglichen. Ein Push mit Änderungen an der Anleitung braucht keine zusätzliche Versionsnummer. Auf GitHub Pages steht die neue Fassung nach der Bereitstellung zur Verfügung. Der [Service Worker](service-worker.js) hält die zuletzt bestätigte Fassung für die Website vor. Ein Browser mit Internetzugriff kann auch aus der heruntergeladenen HTML-Kopie den aktuellen Stand auf GitHub abfragen.
+Das [Web-App-Manifest](manifest.webmanifest) beschreibt die App für die Installation über das Browsermenü. Der [Service Worker](service-worker.js) hält die zuletzt bestätigte Fassung für den Offline-Zugriff vor. Für Updates wird die ausgelieferte HTML-Datei verglichen. Änderungen an der Anleitung brauchen keine zusätzliche Versionsnummer.
 
-Eigene Fotos lassen sich direkt im passenden Kapitel mit `<figure>`, einem `<img>` mit beschreibendem Alternativtext und optional einer Bildunterschrift ergänzen. Damit die einzelne HTML-Datei offline vollständig bleibt, müssen die Bilder als Data-URLs eingebettet werden.
+Eigene Fotos lassen sich direkt im passenden Kapitel mit `<figure>` und einem `<img>` mit beschreibendem Alternativtext ergänzen. Damit die Fotos offline sichtbar bleiben, können sie als Data-URLs eingebettet werden.
 
 Die Bedienelemente können je nach Ausstattung abweichen. Tastenbezeichnungen und Abläufe beim nächsten Abgleich mit dem Fahrzeug präzisieren.

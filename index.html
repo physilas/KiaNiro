@@ -7,6 +7,9 @@
   <meta name="application-name" content="Kia Niro · Schnellanleitung">
   <meta name="description" content="Die durchsuchbare Offline-Schnellanleitung für unseren Kia Niro Vollhybrid von 2019.">
   <title>Kia Niro · Schnellanleitung</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/app-192.png">
   <style>
     :root {
       color-scheme: light;
@@ -59,8 +62,8 @@
       text-decoration: none;
     }
     .brand:hover { text-decoration: underline; }
-    .hero-actions, .dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-    .download, .button {
+    .dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .button {
       display: inline-flex;
       align-items: center;
       gap: .5rem;
@@ -74,8 +77,7 @@
       font-weight: 720;
       text-decoration: none;
     }
-    .download:hover, .button:hover { background: #cff0ff; }
-    .download span { font-size: 1.2em; }
+    .button:hover { background: #cff0ff; }
     .button.secondary { background: var(--surface); border-color: var(--line); }
     .button.secondary:hover { background: var(--soft); }
     .hero .button.secondary { color: var(--surface); background: var(--navy); border-color: #8398aa; }
@@ -194,7 +196,7 @@
       .chapter dl div { grid-template-columns: minmax(6.5rem, 28%) 1fr; gap: .55rem; }
     }
     @media print {
-      .hero-actions, .search, .chapter-nav, dialog { display: none; }
+      .settings-button, .search, .chapter-nav, dialog { display: none; }
       .wrap { width: 100%; }
       .hero, .hero .vehicle { background: white; color: black; }
       main { padding-block: 1rem; }
@@ -207,12 +209,7 @@
     <div class="wrap">
       <div class="hero-top">
         <a class="brand" href="#inhalt">Kia Niro</a>
-        <div class="hero-actions">
-          <a class="download" href="./index.html" download="Kia-Niro-Schnellanleitung.html">
-            <span aria-hidden="true">↓</span> Für offline speichern
-          </a>
-          <button type="button" class="button secondary settings-button" hidden>Einstellungen</button>
-        </div>
+        <button type="button" class="button secondary settings-button" hidden>Einstellungen</button>
       </div>
       <div class="hero-content">
         <div class="hero-copy">
@@ -245,6 +242,8 @@
           <section class="topic" aria-labelledby="thema-cockpit">
             <h3 id="thema-cockpit">Cockpit &amp; Anzeigen</h3>
             <ul>
+              <li><a href="#lenkrad">Lenkradtasten <span class="arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="#bedienfeld">Schalter links unter dem Lenkrad <span class="arrow" aria-hidden="true">→</span></a></li>
               <li><a href="#tacho">Tachoanzeige <span class="arrow" aria-hidden="true">→</span></a></li>
               <li><a href="#bordcomputer">Multifunktionsanzeige <span class="arrow" aria-hidden="true">→</span></a></li>
               <li><a href="#licht">Licht <span class="arrow" aria-hidden="true">→</span></a></li>
@@ -290,6 +289,13 @@
         <h3>Abstellen</h3>
         <p>Vollständig anhalten, <strong>P</strong> einlegen, die Feststellbremse betätigen und die Zündung ausschalten.</p>
         <p class="tip">Der Benzinmotor kann beim Start aus bleiben. Solange READY leuchtet, kann das Auto trotzdem anfahren.</p>
+        <h3 id="start-batterie" tabindex="-1">Wenn die 12-Volt-Versorgung ausgefallen ist</h3>
+        <ol>
+          <li>Öffne bei Bedarf die Fahrertür mit dem mechanischen Schlüssel.</li>
+          <li>Drücke <strong>12V BATT RESET</strong> links unter dem Lenkrad und starte anschließend zügig mit getretener Bremse. Prüfe, ob <strong>READY</strong> leuchtet.</li>
+          <li>Wenn der Wagen nicht fahrbereit wird, schau in die Betriebsanleitung oder ruf die Pannenhilfe. Drücke die Reset-Taste nicht wiederholt ohne anschließenden Start.</li>
+        </ol>
+        <p class="tip">In geschlossenen Räumen das Auto nicht in READY stehen lassen. Der Benzinmotor kann jederzeit anlaufen.</p>
       </section>
 
       <section class="chapter" id="tanken" tabindex="-1" data-keywords="benzin super e5 e10 oktan kraftstoff tankklappe tankdeckel tankstelle zapfsäule sprit nachfüllen">
@@ -297,21 +303,20 @@
         <p class="lead">Unser Kia Niro tankt <strong>Super E10</strong> (95 Oktan).</p>
         <ol>
           <li>Auto abstellen, Feststellbremse betätigen und das Hybridsystem ganz ausschalten. <strong>READY</strong> muss aus sein.</li>
-          <li>Tankklappe öffnen, Tankdeckel abschrauben und den freigegebenen Kraftstoff wählen.</li>
-          <li>Beim ersten automatischen Stopp der Zapfpistole aufhören. Deckel wieder festschrauben und die Tankklappe schließen.</li>
+          <li>Die Taste mit der Zapfsäule links unter dem Lenkrad drücken, die Tankklappe öffnen und den Tankdeckel abschrauben.</li>
+          <li>Beim ersten automatischen Stopp der Zapfpistole aufhören. Den Deckel festschrauben, bis er einmal klickt, und die Tankklappe schließen.</li>
         </ol>
-        <p class="tip">Wenn sich die Tankklappe nicht direkt öffnen lässt, schau im Fahrerfußraum nach einem Entriegelungshebel mit Zapfsäulensymbol.</p>
       </section>
 
       <section class="chapter" id="tempomat" tabindex="-1" data-keywords="cruise control geschwindigkeitsregelanlage geschwindigkeit halten abstandstempomat acc scc limiter set res cancel lenkrad">
         <h2>Tempomat</h2>
-        <p class="lead">Die Bedienung sitzt typischerweise am Lenkrad. Nutze sie nur bei geeigneten Straßen- und Verkehrsverhältnissen.</p>
+        <p class="lead">Der adaptive Tempomat regelt die gespeicherte Geschwindigkeit und passt sie an ein vorausfahrendes Fahrzeug an.</p>
         <ol>
-          <li>Mit <strong>CRUISE</strong> oder der entsprechenden Taste den Tempomat einschalten.</li>
-          <li>Bei gewünschter Geschwindigkeit <strong>SET</strong> betätigen. Ist die Geschwindigkeit gespeichert, wird sie im Kombiinstrument angezeigt.</li>
-          <li>Bremsen oder <strong>CANCEL</strong> unterbricht die Regelung. <strong>RES</strong> kann die gespeicherte Geschwindigkeit wieder aufnehmen. Prüfe vorher, ob sie zur aktuellen Situation passt.</li>
+          <li>Rechts am Lenkrad den Tempomat einschalten. Bei der gewünschten Geschwindigkeit <strong>SET−</strong> drücken. Im Kombiinstrument erscheint die gespeicherte Geschwindigkeit.</li>
+          <li>Mit <strong>RES+</strong> oder <strong>SET−</strong> die gespeicherte Geschwindigkeit ändern. Die Abstandstaste mit Fahrzeugsymbol schaltet durch vier Abstände. Stufe 4 ist der größte Abstand.</li>
+          <li>Zum Pausieren die runde Taste <strong>○ (CANCEL)</strong> drücken oder bremsen. Mit <strong>RES+</strong> kannst du die gespeicherte Geschwindigkeit wieder aufnehmen, wenn sie zur aktuellen Situation passt.</li>
         </ol>
-        <p class="tip">Bei Ausstattung mit Abstandsregelung lässt sich zusätzlich der Folgeabstand wählen. Abstand und Verkehr weiter selbst überwachen.</p>
+        <p class="tip">Der Abstand in Metern ändert sich mit der Geschwindigkeit. Beobachte den Verkehr und bleib bremsbereit. Die Spurhaltefunktion wird separat bedient.</p>
       </section>
 
       <section class="chapter" id="navigation" tabindex="-1" data-keywords="navi maps android auto apple carplay handy smartphone adresse route karte infotainment usb bluetooth">
@@ -321,6 +326,21 @@
           <li>Beim eingebauten Navi die Navigation am Bildschirm öffnen, Adresse oder Ziel suchen und die Route starten.</li>
           <li>Falls <strong>Apple CarPlay</strong> oder <strong>Android Auto</strong> verfügbar ist, das Handy am Daten-USB-Anschluss verbinden, die Freigabe bestätigen und die Karten-App am Bildschirm öffnen.</li>
         </ol>
+        <h3 id="navigation-tasten" tabindex="-1">Tasten am Bildschirm</h3>
+        <dl>
+          <div><dt>MAP / NAV</dt><dd><strong>MAP</strong> öffnet die Karte, <strong>NAV</strong> die Zieleingabe und Routenoptionen.</dd></div>
+          <div><dt>RADIO / MEDIA</dt><dd>Radio oder eine Medienquelle wie Bluetooth, USB oder AUX öffnen.</dd></div>
+          <div><dt>Drehregler</dt><dd>Links die Lautstärke einstellen oder den Ton durch Drücken ein- und ausschalten. Rechts je nach Ansicht die Frequenz ändern oder durch Listen blättern.</dd></div>
+          <div><dt>SEEK / TRACK</dt><dd>Nach einem Sender suchen oder zum vorherigen bzw. nächsten Titel wechseln.</dd></div>
+          <div><dt>☆ / SETUP</dt><dd>Der Stern öffnet den konfigurierten Schnellzugriff. Unter <strong>SETUP</strong> findest du etwa Bluetooth-, Klang- und Anzeigeeinstellungen.</dd></div>
+          <div><dt>SD</dt><dd>Kartenschacht für die Navigationsdaten.</dd></div>
+        </dl>
+        <h3>Anschlüsse unter der Mittelkonsole</h3>
+        <dl>
+          <div><dt>USB / AUX</dt><dd>USB für Musik, Laden und kabelgebundenes CarPlay oder Android Auto. AUX ist der analoge Audioeingang.</dd></div>
+          <div><dt>12 V / 180 W</dt><dd>Die beiden Steckdosen sind mit bis zu 180 W je Anschluss beschriftet.</dd></div>
+          <div><dt>PASSENGER AIR BAG</dt><dd>Statusanzeige für den Beifahrerairbag.</dd></div>
+        </dl>
         <p class="tip">Wenn das Handy nur lädt, prüfe, ob du den Datenanschluss und ein datenfähiges USB-Kabel verwendest.</p>
       </section>
 
@@ -332,7 +352,17 @@
           <li>Bei beschlagener Frontscheibe die Frontscheiben-Taste bzw. den Luftstrom zur Frontscheibe wählen. Umluft ausschalten und bei Bedarf das Gebläse höher stellen.</li>
           <li>Für die Heckscheibe die separate Heckscheibenheizung einschalten.</li>
         </ol>
-        <p class="tip">Fahre erst los, wenn alle Scheiben freie Sicht bieten.</p>
+        <h3 id="klima-tasten" tabindex="-1">Tasten der Zweizonen-Klimaautomatik</h3>
+        <dl>
+          <div><dt>Temperatur / SYNC</dt><dd>Links stellst du die Temperatur für die Fahrerseite ein, rechts für die Beifahrerseite. <strong>SYNC</strong> übernimmt die Fahrereinstellung für beide Seiten.</dd></div>
+          <div><dt>AUTO / OFF</dt><dd><strong>AUTO</strong> regelt Gebläse und Luftverteilung automatisch. <strong>OFF</strong> schaltet die Klimaregelung aus.</dd></div>
+          <div><dt>FRONT / REAR</dt><dd><strong>FRONT</strong> richtet den Luftstrom auf die Windschutzscheibe. <strong>REAR</strong> schaltet die elektrische Heckscheibenheizung und, falls vorhanden, die Spiegelheizung ein.</dd></div>
+          <div><dt>A/C / Umluft</dt><dd><strong>A/C</strong> kann auch bei warmer Einstellung die Luft entfeuchten. Das Auto mit Kreispfeil schaltet zwischen Frischluft und Umluft um.</dd></div>
+          <div><dt>Luftverteilung / Lüfter</dt><dd>Mit dem Sitzsymbol wählst du den Luftstrom nach Gesicht, Fußraum oder Scheibe. Die Ventilatortasten ändern die Gebläsestärke.</dd></div>
+          <div><dt>DRIVER ONLY / CLIMATE</dt><dd><strong>DRIVER ONLY</strong> konzentriert die Klimatisierung auf den Fahrerbereich. <strong>CLIMATE</strong> zeigt die Klimaeinstellungen am Bildschirm.</dd></div>
+        </dl>
+        <h3>Heizen im Vollhybrid</h3>
+        <p>Du kannst die Wunschtemperatur direkt nach dem Start einstellen. Bei kaltem Antrieb kann der Benzinmotor zum Heizen anspringen. Sitz- und Lenkradheizung wärmen dich direkt. Schalte bei beschlagenen Scheiben sofort die Lüftung ein und fahre erst los, wenn du freie Sicht hast.</p>
       </section>
 
       <section class="chapter" id="licht" tabindex="-1" data-keywords="beleuchtung scheinwerfer abblendlicht fernlicht lichthupe standlicht tagfahrlicht nebel nebelschlussleuchte blinker lichtautomatik auto">
@@ -343,6 +373,8 @@
           <li>Fernlicht nur verwenden, wenn es niemanden blendet. Die blaue Kontrollleuchte zeigt, dass Fernlicht eingeschaltet ist.</li>
           <li>Zum Abbiegen den Blinker links oder rechts setzen und die grüne Kontrollanzeige prüfen.</li>
         </ol>
+        <h3>Weitere Lichtschalter</h3>
+        <p>Das rote Dreieck an der Mittelkonsole schaltet den Warnblinker. Die manuelle Leuchtweitenregulierung <a href="#bedienfeld">links unter dem Lenkrad</a> senkt bei schwer beladenem Heck den Lichtkegel ab.</p>
         <p class="tip">Bei Nebel kann es für die Lichtautomatik noch hell genug sein. Schalte bei schlechter Sicht das Abblendlicht von Hand ein.</p>
       </section>
 
@@ -371,13 +403,46 @@
             <tr><th scope="col">Abstand zum Heckstoßfänger</th><th scope="col">Warnton</th></tr>
           </thead>
           <tbody>
-            <tr><td>71–125 cm</td><td>Langsames Piepsen</td></tr>
-            <tr><td>36–70 cm</td><td>Schnelleres Piepsen</td></tr>
-            <tr><td>35 cm oder weniger</td><td>Dauerton</td></tr>
+            <tr><td>61–120 cm</td><td>Langsames Piepsen</td></tr>
+            <tr><td>31–60 cm</td><td>Schnelleres Piepsen</td></tr>
+            <tr><td>30 cm oder weniger</td><td>Dauerton</td></tr>
           </tbody>
         </table>
-        <p class="source">Werte für die separate Rückfahrwarnung laut <a href="https://www.manualslib.com/manual/1560278/Kia-2019-Niro.html?page=226#manual">Kia-Niro-Handbuch 2019, englischsprachige Ausgabe, S. 5-82</a>. Für die Variante mit Front- und Hecksensoren können andere Schwellen gelten.</p>
+        <p class="source">Werte für die separate Rückfahrwarnung laut <a href="https://www.manualslib.com/manual/1309158/Kia-Niro-2018.html?page=241#manual">Kia-Niro-Hybrid-Handbuch derselben Baureihe, Ausgabe 2018, S. 4-109</a>. Die genaue Kalibrierung unseres Fahrzeugs ist noch nicht bestätigt. Bei Front- und Hecksensoren können andere Schwellen gelten.</p>
         <p class="tip">Halte bei unklarem Abstand an. Die Sensoren können niedrige oder schmale Hindernisse übersehen.</p>
+      </section>
+
+      <section class="chapter" id="lenkrad" tabindex="-1" data-keywords="lenkradtasten lenkrad knöpfe wippe sprachsteuerung siri mute telefon hörer kreis kreispfeile mode">
+        <h2>Lenkradtasten</h2>
+        <p class="lead">Links bedienst du Audio und Telefon. Rechts sitzen die Tasten für Kombiinstrument und Tempomat.</p>
+        <h3>Links am Lenkrad</h3>
+        <dl>
+          <div><dt>Sprachsteuerung</dt><dd>Mit der Sprechtaste startest du die Sprachbedienung. Je nach Verbindung erreichst du auch den Sprachassistenten am Handy.</dd></div>
+          <div><dt>Kreispfeile · MODE</dt><dd>Oben rechts im linken Tastenfeld. Wechselt zwischen verfügbaren Audioquellen wie Radio, Bluetooth und USB.</dd></div>
+          <div><dt>Lautstärkewippe</dt><dd>Hoch oder runter für lauter und leiser. Zum Stummschalten die Wippe hineindrücken.</dd></div>
+          <div><dt>Titel-/Senderwippe</dt><dd>Wechselt bei Bluetooth oder USB den Titel und im Radio den gespeicherten Sender. Wenn scheinbar nichts passiert, teste die Wippe bei laufender Bluetooth-Musik oder mit mehreren gespeicherten Sendern.</dd></div>
+          <div><dt>Telefonhörer</dt><dd>Grün nimmt den Anruf an oder öffnet die Telefonfunktion. Rot beendet einen Anruf oder lehnt ihn ab.</dd></div>
+        </dl>
+        <h3>Rechts am Lenkrad</h3>
+        <dl>
+          <div><dt>Seiten · ▲/▼ · OK</dt><dd>Ansicht im <a href="#bordcomputer">Bordcomputer</a> wechseln, darin blättern und bestätigen.</dd></div>
+          <div><dt>Tempomat · RES+ · SET−</dt><dd><a href="#tempomat">Tempomat</a> einschalten, Geschwindigkeit speichern, ändern oder wieder aufnehmen.</dd></div>
+          <div><dt>Abstandstaste · ○</dt><dd>Die Abstandstaste ändert den Folgeabstand. Der Kreis unten rechts pausiert die Regelung.</dd></div>
+        </dl>
+      </section>
+
+      <section class="chapter" id="bedienfeld" tabindex="-1" data-keywords="schalter bedienfeld knöpfe tankklappe zapfsäule leuchtweite helligkeit assistenz blind spot bsd bcw lkas lka esc off batterie 12v batt reset">
+        <h2>Schalter links unter dem Lenkrad</h2>
+        <p class="lead">Hier sitzen die Schalter für Beleuchtung, Fahrassistenz, Tankklappe und den 12-Volt-Reset.</p>
+        <dl>
+          <div><dt>Leuchtweite</dt><dd>Den Scheinwerferwinkel an die Beladung anpassen. Bei schwer beladenem Heck den Lichtkegel absenken.</dd></div>
+          <div><dt>Tachohelligkeit</dt><dd>Die Helligkeit der Instrumente einstellen. Die Außenbeleuchtung ändert sich dadurch nicht.</dd></div>
+          <div><dt>Totwinkelassistent</dt><dd>Schaltet die Totwinkelwarnung ein oder aus. Ein Symbol im Außenspiegel warnt vor Fahrzeugen im erfassten Bereich. Beim Blinken in deren Richtung kann ein Warnton dazukommen.</dd></div>
+          <div><dt>Spurhalteassistent</dt><dd>Schaltet die Spurhaltefunktion ein oder aus. Das System kann bei erkannten Markierungen warnen und je nach Einstellung gegenlenken.</dd></div>
+          <div><dt>ESC OFF</dt><dd>Schränkt die elektronische Stabilitäts- oder Traktionsregelung ein. Im normalen Fahrbetrieb eingeschaltet lassen.</dd></div>
+          <div><dt>Zapfsäule</dt><dd>Entriegelt die äußere <a href="#tanken">Tankklappe</a>. Den Deckel dahinter schraubst du von Hand auf.</dd></div>
+          <div><dt>12V BATT RESET</dt><dd>Kann eine durch den Entladeschutz abgeschaltete 12-Volt-Versorgung wieder verbinden. Siehe <a href="#start-batterie">Starten bei ausgefallener 12-Volt-Versorgung</a>.</dd></div>
+        </dl>
       </section>
 
       <section class="chapter" id="tacho" tabindex="-1" data-keywords="tachoanzeige kombiinstrument cockpit armaturenbrett kmh warnlampe kontrollleuchte tankuhr ladezustand charge eco power reichweite">
@@ -396,7 +461,7 @@
         <p class="lead">Das Display im Kombiinstrument zeigt je nach Ausstattung Fahrtinfos, Verbrauch, Restreichweite oder Fahrzeugmeldungen.</p>
         <ol>
           <li>Über die Menü- oder Seitentaste am Lenkrad zwischen den Anzeigebereichen wechseln.</li>
-          <li>Mit der Wippe oder den Pfeiltasten durch die Ansichten blättern und eine Auswahl bei Bedarf mit <strong>OK</strong> bestätigen.</li>
+          <li>Mit der Hoch-/Runter-Wippe rechts am Lenkrad durch die Ansichten blättern. Zum Bestätigen die Wippe als <strong>OK</strong> hineindrücken.</li>
           <li>Fahrtwerte nur zurücksetzen, wenn die betreffende Ansicht eine Rücksetzoption zeigt.</li>
         </ol>
         <p class="tip">Die angezeigte Restreichweite ist ein Schätzwert und kann sich mit der Fahrweise ändern.</p>
@@ -419,7 +484,6 @@
     <p class="update-status" role="status"></p>
     <form method="dialog" class="dialog-actions">
       <button type="button" class="button apply-update">Update laden</button>
-      <a class="button download-update" download="Kia-Niro-Schnellanleitung.html" hidden>Update herunterladen</a>
       <button class="button secondary" autofocus>Später</button>
     </form>
   </dialog>
@@ -548,21 +612,15 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderPage();
       searchForm.hidden = false;
-      if (location.protocol === 'file:') {
-        document.querySelector('.download').hidden = true;
-      }
       // A shared link can open a subsection after its chapter becomes visible.
       const target = document.getElementById(location.hash.slice(1));
       if (target?.closest('.chapter') && !target.matches('.chapter')) target.scrollIntoView();
     });
 
     function initializeUpdates() {
+      if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
       const currentMarkup = document.documentElement.outerHTML;
-      const isLocalFile = location.protocol === 'file:';
       const guideUrl = new URL('./index.html', location.href);
-      const releaseUrl = isLocalFile
-        ? 'https://raw.githubusercontent.com/physilas/KiaNiro/main/index.html'
-        : guideUrl.href;
       const scopePath = new URL('./', guideUrl).pathname;
       const cacheName = 'kia-niro-guide:' + scopePath;
       const settings = document.querySelector('#einstellungen');
@@ -573,11 +631,8 @@
       const updateHint = update.querySelector('#update-hinweis');
       const updateStatus = update.querySelector('[role="status"]');
       const applyButton = update.querySelector('.apply-update');
-      const updateDownload = update.querySelector('.download-update');
-      const download = document.querySelector('.download');
       let pendingCheck;
       let newRelease;
-      let updateDownloadUrl;
 
       function htmlResponse(markup) {
         return new Response('<!doctype html>\n' + markup, {
@@ -586,7 +641,7 @@
       }
 
       async function enableOfflineWeb() {
-        if (isLocalFile || !('serviceWorker' in navigator) || !('caches' in window)) return;
+        if (!('serviceWorker' in navigator) || !('caches' in window)) return;
         const cache = await caches.open(cacheName);
         if (!await cache.match(guideUrl)) {
           await cache.put(guideUrl, htmlResponse(currentMarkup));
@@ -598,7 +653,7 @@
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
         try {
-          const response = await fetch(releaseUrl, {
+          const response = await fetch(guideUrl, {
             cache: 'no-store', credentials: 'omit', signal: controller.signal
           });
           if (!response.ok) throw new Error('Update-Datei nicht verfügbar');
@@ -629,14 +684,7 @@
           }
           if (update.open) return;
           newRelease = release;
-          if (isLocalFile) {
-            if (updateDownloadUrl) URL.revokeObjectURL(updateDownloadUrl);
-            updateDownloadUrl = URL.createObjectURL(new Blob(['<!doctype html>\n', release], { type: 'text/html;charset=utf-8' }));
-            updateDownload.href = updateDownloadUrl;
-          }
-          updateHint.textContent = isLocalFile
-            ? 'Lade die neue HTML-Datei herunter und öffne sie anschließend im Browser.'
-            : 'Möchtest du die neue Version der Anleitung jetzt laden?';
+          updateHint.textContent = 'Möchtest du die neue Version der Anleitung jetzt laden?';
           updateStatus.textContent = '';
           settingsStatus.textContent = '';
           if (settings.open) settings.close();
@@ -648,8 +696,6 @@
         }
       }
 
-      applyButton.hidden = isLocalFile;
-      updateDownload.hidden = !isLocalFile;
       applyButton.addEventListener('click', async () => {
         applyButton.disabled = true;
         updateStatus.textContent = 'Update wird geladen …';
@@ -665,14 +711,6 @@
         }
       });
 
-      if (!isLocalFile) {
-        // Save the displayed version even if a newer one is already on the server.
-        download.addEventListener('click', () => {
-          if (!download.href.startsWith('blob:')) {
-            download.href = URL.createObjectURL(new Blob(['<!doctype html>\n', currentMarkup], { type: 'text/html;charset=utf-8' }));
-          }
-        });
-      }
       settingsButton.hidden = false;
       settingsButton.addEventListener('click', () => {
         settingsStatus.textContent = '';
